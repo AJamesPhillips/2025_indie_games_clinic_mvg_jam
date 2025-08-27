@@ -3,9 +3,13 @@ import * as THREE from "three"
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js"
 
 import { Audio } from "./Audio"
+import { Character } from "./Character"
+import { ControlsManager } from "./ControlsManager"
 import "./Game.css"
 import { House } from "./House"
+import { Lighting } from "./Lighting"
 import pub_sub from "./state/pub_sub"
+import { UIEmotionalState } from "./UIEmotionalState"
 
 
 const CAMERA_MOVE = true
@@ -103,7 +107,11 @@ export const Game = () =>
         <button onClick={() => pub_sub.pub("audio", { play: false })}>Pause</button>
         <button onClick={() => pub_sub.pub("audio", { playback_rate: 1.3 })}>Faster</button> */}
 
+        <ControlsManager />
         <Audio />
+        <Lighting scene={scene} />
         <House scene={scene} />
+        <Character scene={scene} />
+        <UIEmotionalState scene={scene} />
     </>
 }

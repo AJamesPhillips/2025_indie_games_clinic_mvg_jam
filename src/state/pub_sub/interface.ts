@@ -12,4 +12,6 @@ export interface PublishableEvents
         play?: boolean
         playback_rate?: number
     }
+
+    key_down: string
 }
