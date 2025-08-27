@@ -3,15 +3,15 @@ import "./index.css"
 
 import "./monkey_patch"
 
-import { DemoSim } from "./DemoSim.tsx"
+import { Game } from "./Game.tsx"
 
 
 function App ()
 {
-    return <div>
-        <DemoSim />
+    return <>
+        <Game />
         <div id="debug_output"></div>
-    </div>
+    </>
 }
 
 render(<App />, document.getElementById("app")!)
