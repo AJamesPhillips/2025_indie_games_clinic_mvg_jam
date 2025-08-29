@@ -7,7 +7,7 @@ import pub_sub from "./state/pub_sub"
 
 const { HOUSE_LENGTH, CHARACTER_INITIAL_STATE } = CONSTANTS
 
-export const UIEmotionalState = ({ scene }: { scene: THREE.Scene | undefined }) =>
+export const VisEmotionalState = ({ scene }: { scene: THREE.Scene | undefined }) =>
 {
     const habitual_ref = useRef(get_default_habitual_patten(CHARACTER_INITIAL_STATE))
 

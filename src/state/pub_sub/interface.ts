@@ -17,6 +17,7 @@ export interface PublishableEvents
         fade_in_duration?: number
         fade_out_duration?: number
     }
+    // "audio:beat": true
 
     key_down: string
 

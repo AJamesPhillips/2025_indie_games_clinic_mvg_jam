@@ -12,7 +12,8 @@ import { House } from "./House"
 import { Lighting } from "./Lighting"
 import { CharacterState } from "./state/character"
 import pub_sub from "./state/pub_sub"
-import { UIEmotionalState } from "./UIEmotionalState"
+import { VisClock } from "./VisClock"
+import { VisEmotionalState } from "./VisEmotionalState"
 
 
 const CAMERA_MOVE = true
@@ -140,14 +141,14 @@ export const Game = () =>
         <Character scene={scene} />
         <Chair scene={scene} />
         <FirePlace scene={scene} />
-        {/* <Clock scene={scene} />
-        <Bed scene={scene} />
+        <VisClock scene={scene} />
+        {/* <Bed scene={scene} />
         <SinkAndDishes scene={scene} />
         <RubbishBin scene={scene} />
         <Sneakers scene={scene} />
         <Door scene={scene} />
         <WindowAndBlind scene={scene} /> */}
-        <UIEmotionalState scene={scene} />
+        <VisEmotionalState scene={scene} />
         <CharacterState />
     </>
 }
