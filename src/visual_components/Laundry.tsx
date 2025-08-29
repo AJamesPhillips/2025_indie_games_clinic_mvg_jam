@@ -21,7 +21,8 @@ export const Laundry = ({ scene }: { scene: THREE.Scene | undefined }) =>
 
         // Laundry
         const laundry_geometry = new THREE.BoxGeometry(0.4, 0.2, 0.4)
-        const laundry_material = new THREE.MeshStandardMaterial({ color: 0xff9999 })
+        // They're turned all their clothes pink in the wash again
+        const laundry_material = new THREE.MeshStandardMaterial({ color: 0xffbbbb })
         const laundry_mesh = new THREE.Mesh(laundry_geometry, laundry_material)
         laundry_mesh.position.copy({ ...LAUNDRY_AND_MACHINE_POSITION, y: LAUNDRY_AND_MACHINE_POSITION.y + LAUNDRY_MACHINE_SIZE.y / 2 + 0.1 })
         scene.add(laundry_mesh)

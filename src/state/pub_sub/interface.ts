@@ -2,6 +2,8 @@ import { HabitPatternLayer, HabitualPattern } from "../character"
 
 export interface PublishableEvents
 {
+    game_menu: "landing_page" | "playing" | "game_finished"
+
     animation_tick:
     {
         delta_seconds: number

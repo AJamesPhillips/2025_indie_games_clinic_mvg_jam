@@ -5,6 +5,7 @@ import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js"
 import { Audio } from "./Audio"
 import { ControlsManager } from "./ControlsManager"
 import "./Game.css"
+import { LandingPageOverlay } from "./LandingPageOverlay"
 import { Lighting } from "./Lighting"
 import { CharacterState } from "./state/character"
 import pub_sub from "./state/pub_sub"
@@ -142,6 +143,8 @@ export const Game = () =>
     return <>
         <canvas ref={canvas_ref} id="scene-3d"/>
         {/* <h3>Sit There?</h3> */}
+
+        <LandingPageOverlay />
 
         <ControlsManager />
         <Audio />
