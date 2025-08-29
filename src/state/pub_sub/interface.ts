@@ -13,6 +13,9 @@ export interface PublishableEvents
         play?: boolean
         playback_rate?: number
         play_from?: number
+        play_to?: number
+        fade_in_duration?: number
+        fade_out_duration?: number
     }
 
     key_down: string

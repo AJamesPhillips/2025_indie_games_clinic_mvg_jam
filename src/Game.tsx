@@ -126,13 +126,6 @@ export const Game = () =>
         <canvas ref={canvas_ref} id="scene-3d"/>
         {/* <h3>Sit There?</h3> */}
 
-        <div style={{ position: "absolute", top: 10, right: 10, color: "white", zIndex: 1 }}>
-            <button onClick={() => pub_sub.pub("audio", { play: true, play_from: 5 })}>Play Audio</button>
-            <button onClick={() => pub_sub.pub("audio", { play: false })}>Pause</button>
-            <button onClick={() => pub_sub.pub("audio", { playback_rate: 0.7 })}>Slower</button>
-            <button onClick={() => pub_sub.pub("audio", { playback_rate: 1.3 })}>Faster</button>
-        </div>
-
         <ControlsManager />
         <Audio />
         <Lighting scene={scene} />
