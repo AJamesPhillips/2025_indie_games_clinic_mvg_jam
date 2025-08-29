@@ -5,9 +5,10 @@ import "./LandingPageOverlay.css"
 import pub_sub from "./state/pub_sub"
 
 
+const DEVELOPING = true
 export const LandingPageOverlay = () =>
 {
-    const [show_landing_page, set_show_landing_page] = useState(true)
+    const [show_landing_page, set_show_landing_page] = useState(DEVELOPING ? false : true)
     const [show_help, set_show_help] = useState(false)
 
 

@@ -12,6 +12,8 @@ export const Kitchen = ({ scene }: { scene: THREE.Scene | undefined }) =>
     {
         if (!scene) return
 
+        const dish_count = { target: 10 }
+
         const FRIDGE_FREEZER_HEIGHT = 2
         const COOKER_WIDTH = 1
 
@@ -40,25 +42,8 @@ export const Kitchen = ({ scene }: { scene: THREE.Scene | undefined }) =>
         kitchen.add(sink_mesh)
 
 
-        function spawn_dish()
-        {
-            console.log("Spawning dish")
-            const dish_geometry = new THREE.CylinderGeometry(0.1, 0.1, 0.02, 32)
-            const dish_material = new THREE.MeshStandardMaterial({ color: 0xffffff })
-            const dish_mesh = new THREE.Mesh(dish_geometry, dish_material)
-            dish_mesh.position.set(
-                SINK_AND_DISHES_POSITION.x + (Math.random() - 0.5) * (SINK_SIZE.x - 0.1),
-                SINK_AND_DISHES_POSITION.y + SINK_SIZE.y / 2 + 0.01,
-                SINK_AND_DISHES_POSITION.z + (Math.random() - 0.5) * (SINK_SIZE.z - 0.1)
-            )
-            kitchen.add(dish_mesh)
-        }
-
-
-        setInterval(() =>
-        {
-            spawn_dish()
-        }, 1000)
+        const dishes = new Dishes(kitchen)
+        dishes.update_dishes(dish_count.target)
 
 
         // Cleanup on unmount
@@ -75,4 +60,55 @@ export const Kitchen = ({ scene }: { scene: THREE.Scene | undefined }) =>
     }, [scene])
 
     return null
+}
+
+
+class Dishes
+{
+    private _MAX_DISHES = 50
+    private _dishes: THREE.Mesh[] = []
+
+    constructor(kitchen: THREE.Group)
+    {
+
+        const DISH_THICKNESS = 0.02
+        const dish_geometry = new THREE.CylinderGeometry(0.12, 0.12, DISH_THICKNESS, 32)
+        const dish_material = new THREE.MeshStandardMaterial({ color: 0xffffff })
+
+        const x_positions = [0.2, 0.42, 0.26, 0.43, 0.31]
+        const z_positions = [0.04, 0.12, -0.29, -0.23, 0.34]
+        const stack_sizes = [0, 0, 0, 0, 0] // number of dishes in each stack
+        function spawn_dish()
+        {
+            const stack_index = Math.floor(Math.random() * 5)
+            const x = x_positions[stack_index]!
+            const z = z_positions[stack_index]!
+
+            const dish_mesh = new THREE.Mesh(dish_geometry, dish_material)
+            dish_mesh.position.set(
+                SINK_AND_DISHES_POSITION.x + x * (SINK_SIZE.x - 0.1),
+                SINK_AND_DISHES_POSITION.y + SINK_SIZE.y / 2 + 0.01 + (DISH_THICKNESS + 0.01) * stack_sizes[stack_index]!,
+                SINK_AND_DISHES_POSITION.z + z * (SINK_SIZE.z - 0.1)
+            )
+            stack_sizes[stack_index]! += 1
+
+            kitchen.add(dish_mesh)
+            return dish_mesh
+        }
+
+        for (let i = 0; i < this._MAX_DISHES; ++i)
+        {
+            this._dishes.push(spawn_dish())
+        }
+    }
+
+    update_dishes(dish_count_target: number)
+    {
+        // Make sure we only display dishes up to the target and hide the
+        // rest until they are needed
+        for (let i = 0; i < this._MAX_DISHES; ++i)
+        {
+            this._dishes[i]!.visible = (i < dish_count_target)
+        }
+    }
 }

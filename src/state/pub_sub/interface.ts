@@ -1,4 +1,4 @@
-import { HabitPatternLayer, HabitualPattern } from "../character"
+import { HabitPatternLayer, HabitualPattern } from "../interface"
 
 export interface PublishableEvents
 {

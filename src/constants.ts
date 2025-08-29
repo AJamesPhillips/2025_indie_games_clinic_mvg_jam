@@ -1,10 +1,35 @@
 import type { HabitPatternLayer } from "./state/interface"
 
+const HOUSE_LENGTH = 20
+const DOOR_SIZE = { x: 1, y: 2, z: 0.2 }
+const DOOR_POSITION = { x: HOUSE_LENGTH/2, y: 1, z: 2 }
+const WINDOW_SIZE = { x: 0.8, y: 2, z: 0.1 }
+const WINDOW_AND_BLIND_POSITION = { x: HOUSE_LENGTH/2, y: 1, z: 3 }
 
+// +++  Walls  +++
 const WALL_HEIGHT = 3
 const WALL_THICKNESS = 0.01
 
-const HOUSE_LENGTH = 20
+const door_start_z = DOOR_POSITION.z - DOOR_SIZE.x / 2
+const above_door_height = WALL_HEIGHT - DOOR_SIZE.y
+const door_end_z = DOOR_POSITION.z + DOOR_SIZE.x / 2
+const window_start_z = WINDOW_AND_BLIND_POSITION.z - WINDOW_SIZE.x / 2
+const window_end_z = WINDOW_AND_BLIND_POSITION.z + WINDOW_SIZE.x / 2
+const extra_wall_width = 3
+const BACK_WALL = { x: 0, z: 0, width: HOUSE_LENGTH, depth: WALL_THICKNESS, height: WALL_HEIGHT }
+const WALLS: { x: number, z: number, width: number, depth: number, y?: number, height?: number }[] = [
+    { x: -HOUSE_LENGTH/2, z: 2, width: WALL_THICKNESS, depth: 4 },
+    BACK_WALL,
+    // wall parts near and around door and window
+    { x: HOUSE_LENGTH/2, z: door_start_z / 2, width: WALL_THICKNESS, depth: door_start_z },
+    { x: HOUSE_LENGTH/2, z: door_start_z + DOOR_SIZE.x / 2, width: WALL_THICKNESS, depth: DOOR_SIZE.x, y: DOOR_SIZE.y + above_door_height / 2, height: above_door_height },
+    { x: HOUSE_LENGTH/2, z: (door_end_z + window_start_z) / 2, width: WALL_THICKNESS, depth: window_start_z - door_end_z },
+    { x: HOUSE_LENGTH/2, z: window_start_z + WINDOW_SIZE.x / 2, width: WALL_THICKNESS, depth: WINDOW_SIZE.x, y: WINDOW_SIZE.y + above_door_height / 2, height: above_door_height },
+    { x: HOUSE_LENGTH/2, z: window_end_z + extra_wall_width / 2, width: WALL_THICKNESS, depth: extra_wall_width },
+]
+// ---  Walls  ---
+
+
 const CHAIR_POSITION = { x: -HOUSE_LENGTH/2 + 3, y: 0, z: 2 }
 
 const CHARACTER_INITIAL_POSITION = { ...CHAIR_POSITION }
@@ -52,12 +77,14 @@ const SINK_SIZE = { x: 1.5, y: 1, z: 0.8 }
 const LAUNDRY_MACHINE_SIZE = { x: 0.8, y: 1, z: 0.8 }
 const RUBBISH_BIN_SIZE = { radius: 0.25, y: 0.7 }
 const SNEAKERS_SIZE = { x: 0.3, y: 0.15, z: 0.3 }
-const DOOR_POSITION = { x: HOUSE_LENGTH/2, y: 1, z: 2 }
 
 export default {
+    HOUSE_LENGTH,
+
     WALL_HEIGHT,
     WALL_THICKNESS,
-    HOUSE_LENGTH,
+    WALLS,
+    BACK_WALL,
 
     CHARACTER_HEIGHT: 1.8,
     CHARACTER_WIDTH: 0.7,
@@ -88,8 +115,8 @@ export default {
     SNEAKERS_SIZE,
     // By the door so they have to step over them to leave?
     SNEAKERS_POSITION: { x: DOOR_POSITION.x - 0.6, y: SNEAKERS_SIZE.y/2, z: DOOR_POSITION.z + 0.6 },
-    DOOR_SIZE: { x: 1, y: 2, z: 0.2 },
+    DOOR_SIZE,
     DOOR_POSITION,
-    WINDOW_SIZE: { x: 0.8, y: 2, z: 0.1 },
-    WINDOW_AND_BLIND_POSITION: { x: HOUSE_LENGTH/2, y: 1, z: 3 },
+    WINDOW_SIZE,
+    WINDOW_AND_BLIND_POSITION,
 }
