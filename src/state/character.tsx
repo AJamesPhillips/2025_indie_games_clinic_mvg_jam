@@ -75,7 +75,7 @@ export function CharacterState()
             })
             if (key === "ArrowLeft") set_state(s =>
             {
-                const position = { x: Math.max(s.position.x - movement_speed_ref.current, -HOUSE_LENGTH/2 + 0.5) }
+                const position = { x: Math.max(s.position.x - movement_speed_ref.current, -HOUSE_LENGTH/2 + 0.5 + 1) }
                 return { ...s, position }
             })
             if (key === "ArrowRight") set_state(s =>

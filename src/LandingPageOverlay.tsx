@@ -8,14 +8,25 @@ import pub_sub from "./state/pub_sub"
 export const LandingPageOverlay = () =>
 {
     const [show_landing_page, set_show_landing_page] = useState(true)
+    const [show_help, set_show_help] = useState(false)
 
-    useEffect(() =>
+
+    useEffect(() => pub_sub.sub("game_menu", state =>
     {
-        return pub_sub.sub("game_menu", state =>
+        set_show_landing_page(state === "landing_page")
+    }), [])
+
+
+    useEffect(() => pub_sub.sub("key_down", key =>
+    {
+        if (key === "Escape")
         {
-            set_show_landing_page(state === "landing_page")
-        })
-    }, [])
+            console.log("Escape pressed", { show_landing_page, show_help })
+            if (show_help) set_show_help(false)
+            else if (!show_landing_page) pub_sub.pub("game_menu", "landing_page")
+        }
+    }), [show_help, show_landing_page])
+
 
     return (
         <div class={`landing-page-overlay ${show_landing_page ? "visible" : "hidden"}`}>
@@ -33,6 +44,19 @@ export const LandingPageOverlay = () =>
             </p>
 
             <button onClick={() => pub_sub.pub("game_menu", "playing")}>Click to start</button>
+            <p></p>
+            <button onClick={() => set_show_help(true)}>How to play</button>
+
+            <div
+                class={`help ${show_help ? "visible" : "hidden"}`}
+                onClick={() => set_show_help(false)}
+            >
+                <p>To rouse your character press <span className="key">↑</span></p>
+                <p>To calm your character press <span className="key">↓</span></p>
+                <p>Move your character in the house using <span className="key">←</span><span className="key">→</span></p>
+                {/* <p>Interact<span className="key">Enter</span></p> */}
+                <p>Return to main menu<span className="key">Esc</span></p>
+            </div>
         </div>
     )
 }

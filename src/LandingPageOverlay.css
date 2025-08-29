@@ -1,5 +1,5 @@
 
-.landing-page-overlay
+.landing-page-overlay, .help
 {
     position: absolute;
     top: 0;
@@ -13,11 +13,46 @@
     justify-content: center;
     align-items: center;
     z-index: 10;
+
+    transition: opacity 0.5s ease-out;
 }
 
-.landing-page-overlay.hidden
+.landing-page-overlay.visible, .help.visible
 {
-    transition: opacity 0.5s ease-out;
+    opacity: 1;
+    pointer-events: auto;
+}
+.landing-page-overlay.hidden, .help.hidden
+{
     opacity: 0;
     pointer-events: none;
+}
+
+
+/* Keyboard-style key */
+.key {
+    display: inline-block;
+    padding: 0.16em 0.6em;
+    margin: 0 0.25em;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", "Courier New", monospace;
+    font-weight: 700;
+    font-size: 0.9rem;
+    line-height: 1;
+    color: #111;
+    background: linear-gradient(#fbfbfb, #e9e9e9);
+    border: 1px solid rgba(0,0,0,0.25);
+    border-radius: 6px;
+    box-shadow: 0 4px 0 rgba(0,0,0,0.12), 0 0 0 1px rgba(255,255,255,0.18) inset;
+    text-shadow: 0 1px rgba(255,255,255,0.6);
+    vertical-align: middle;
+    user-select: none;
+    -webkit-user-select: none;
+    transition: transform 50ms linear, box-shadow 50ms linear;
+    cursor: default;
+}
+
+/* Press effect */
+.key:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 rgba(0,0,0,0.12);
 }

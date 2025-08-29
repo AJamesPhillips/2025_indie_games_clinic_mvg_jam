@@ -16,7 +16,7 @@ const head_height = CHARACTER_HEIGHT * CHARACTER_HEAD_TO_HEIGHT_RATIO
 const body_height = CHARACTER_HEIGHT * CHARACTER_BODY_TO_HEIGHT_RATIO
 const leg_height = CHARACTER_HEIGHT - (head_height + body_height)
 
-const target_x = { current: CHARACTER_INITIAL_POSITION.x }
+const target_x = { target: CHARACTER_INITIAL_POSITION.x }
 const smoothing = { current: 0.1 }
 export const Character = ({ scene }: { scene: THREE.Scene | undefined }) =>
 {
@@ -56,7 +56,7 @@ export const Character = ({ scene }: { scene: THREE.Scene | undefined }) =>
 
         const unsub_character_position = pub_sub.sub("character_position", state =>
         {
-            target_x.current = state.x
+            target_x.target = state.x
         })
 
 
@@ -68,10 +68,10 @@ export const Character = ({ scene }: { scene: THREE.Scene | undefined }) =>
         const unsub_animation_tick = pub_sub.sub("animation_tick", _ =>
         {
             set_bump({}) // allows/forces the debug UI to update
-            const diff = target_x.current - character.position.x
+            const diff = target_x.target - character.position.x
             if (Math.abs(diff) < 0.01)
             {
-                character.position.x = target_x.current
+                character.position.x = target_x.target
                 return
             }
             character.position.x += Math.min(diff * 0.15, smoothing.current)
@@ -88,8 +88,8 @@ export const Character = ({ scene }: { scene: THREE.Scene | undefined }) =>
     }, [scene])
 
     return <div style={{ position: "absolute", bottom: 10, left: 10, color: "white", textAlign: "left" }}>
-        Character position x {character.position.x.toFixed(2)} (target {target_x.current.toFixed(2)})<br />
+        Character position x {character.position.x.toFixed(2)} (target {target_x.target.toFixed(2)})<br />
         Smoothing {smoothing.current.toFixed(2)}
-        (target_x.current - character.position.x) {((target_x.current - character.position.x) * 0.1).toFixed(4)}
+        (target_x.current - character.position.x) {((target_x.target - character.position.x) * 0.1).toFixed(4)}
     </div>
 }

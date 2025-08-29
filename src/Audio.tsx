@@ -75,6 +75,23 @@ export const Audio = () =>
         }
     }, [])
 
+    useEffect(() => pub_sub.sub("game_menu", state =>
+    {
+        const audio = audio_ref.current
+        if (!audio) return
+
+        if (state === "landing_page")
+        {
+            // Pause audio when showing landing page
+            audio.pause()
+        }
+        else if (state === "playing")
+        {
+            // Resume / start audio when starting game
+            audio.play()
+        }
+    }), [])
+
     return <>
         <audio ref={audio_ref}>
             <source src="/The Goslins - Just Sit There.mp3" type="audio/mpeg"/>
