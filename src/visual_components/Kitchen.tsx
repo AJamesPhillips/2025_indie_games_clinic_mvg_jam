@@ -1,18 +1,21 @@
-import { useEffect } from "preact/hooks"
+import { useEffect, useRef, useState } from "preact/hooks"
 import * as THREE from "three"
 
 import CONSTANTS from "../constants"
+import { handle_character_task } from "../utils/handle_character_task"
 
 
 const { SINK_SIZE, SINK_AND_DISHES_POSITION } = CONSTANTS
 
 export const Kitchen = ({ scene }: { scene: THREE.Scene | undefined }) =>
 {
+    const dishes = useRef<Dishes>()
+    const [dish_count_target, set_dish_count_target] = useState(10)
+
+
     useEffect(() =>
     {
         if (!scene) return
-
-        const dish_count = { target: 10 }
 
         const FRIDGE_FREEZER_HEIGHT = 2
         const COOKER_WIDTH = 1
@@ -42,13 +45,16 @@ export const Kitchen = ({ scene }: { scene: THREE.Scene | undefined }) =>
         kitchen.add(sink_mesh)
 
 
-        const dishes = new Dishes(kitchen)
-        dishes.update_dishes(dish_count.target)
+        dishes.current = new Dishes(kitchen)
+        dishes.current.update_dishes(dish_count_target)
+
+        const unsub_handle_character_task = handle_character_task(sink_mesh.position.x, set_dish_count_target, dishes.current.MAX_DISHES)
 
 
         // Cleanup on unmount
         return () =>
         {
+            unsub_handle_character_task()
             scene.remove(kitchen)
             fridge_freezer_geometry.dispose()
             fridge_freezer_material.dispose()
@@ -59,7 +65,13 @@ export const Kitchen = ({ scene }: { scene: THREE.Scene | undefined }) =>
         }
     }, [scene])
 
-    return null
+
+    dishes.current?.update_dishes(dish_count_target)
+
+
+    return <div style={{ position: "absolute", top: 70, left: 0, color: "white", padding: 10 }}>
+        Dishes count: {dish_count_target}
+    </div>
 }
 
 
@@ -101,6 +113,8 @@ class Dishes
             this._dishes.push(spawn_dish())
         }
     }
+
+    get MAX_DISHES() { return this._MAX_DISHES }
 
     update_dishes(dish_count_target: number)
     {

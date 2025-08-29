@@ -1,10 +1,11 @@
-import { useEffect } from "preact/hooks"
+import { useEffect, useRef, useState } from "preact/hooks"
 import * as THREE from "three"
 
 import CONSTANTS from "../constants"
+import { handle_character_task } from "../utils/handle_character_task"
 
 
-const { RUBBISH_BIN_SIZE, RUBBISH_BIN_POSITION } = CONSTANTS
+const { RUBBISH_BIN_SIZE, RUBBISH_BIN_POSITION, CHARACTER_INITIAL_POSITION } = CONSTANTS
 const RECYCLING_BIN_POSITION = {
     ...RUBBISH_BIN_POSITION,
     x: RUBBISH_BIN_POSITION.x - RUBBISH_BIN_SIZE.radius * 2 - 0.1
@@ -12,11 +13,12 @@ const RECYCLING_BIN_POSITION = {
 
 export const RubbishBin = ({ scene }: { scene: THREE.Scene | undefined }) =>
 {
+    const [rubbish_count_target, set_rubbish_count_target] = useState(20)
+    const rubbish = useRef<Rubbish>()
+
     useEffect(() =>
     {
         if (!scene) return
-
-        const rubbish_count = { target: 20 }
 
         const bins = new THREE.Group()
         scene.add(bins)
@@ -36,13 +38,17 @@ export const RubbishBin = ({ scene }: { scene: THREE.Scene | undefined }) =>
         bins.add(recycling_mesh)
 
 
-        const rubbish = new Rubbish(bins)
-        rubbish.update_rubbish(rubbish_count.target)
+        rubbish.current = new Rubbish(bins)
+        rubbish.current.update_rubbish(rubbish_count_target)
+
+        const unsub_handle_character_task = handle_character_task(rubbish_bin_mesh.position.x, set_rubbish_count_target, rubbish.current.MAX_RUBBISH)
 
 
         // Cleanup on unmount
         return () =>
         {
+            unsub_handle_character_task()
+
             scene.remove(bins)
             rubbish_bin_geometry.dispose()
             rubbish_bin_material.dispose()
@@ -51,7 +57,12 @@ export const RubbishBin = ({ scene }: { scene: THREE.Scene | undefined }) =>
         }
     }, [scene])
 
-    return null //<RubbishPhysicsSpawner scene={scene}/>
+    rubbish.current?.update_rubbish(rubbish_count_target)
+
+    // return <RubbishPhysicsSpawner scene={scene}/>
+    return <div style={{ position: "absolute", top: 100, left: 0, color: "white", padding: 10 }}>
+        Rubbish count: {rubbish_count_target}
+    </div>
 }
 
 
@@ -938,6 +949,8 @@ class Rubbish
             this._rubbish.push(render_rubbish(rubbish))
         })
     }
+
+    get MAX_RUBBISH() { return this._MAX_RUBBISH }
 
     update_rubbish(rubbish_count_target: number)
     {
