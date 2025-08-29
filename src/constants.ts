@@ -1,4 +1,4 @@
-import type { HabitPatternLayer } from "./state/character"
+import type { HabitPatternLayer } from "./state/interface"
 
 
 const WALL_HEIGHT = 3
@@ -6,14 +6,17 @@ const WALL_THICKNESS = 0.01
 
 const HOUSE_LENGTH = 20
 const CHAIR_POSITION = { x: -HOUSE_LENGTH/2 + 3, y: 0, z: 2 }
+
 const CHARACTER_INITIAL_POSITION = { ...CHAIR_POSITION }
+const CHARACTER_ENERGY_GAIN = 0.01
 const CHARACTER_INITIAL_STATE = {
+    energy_level: 0.1,
     position: { x: CHARACTER_INITIAL_POSITION.x },
     habit_pattern_layers: [
         {
             depresziety: 0.8,
             equanimity: 0.05,
-            igitation: 0.1,
+            igitation: 0.15,
         },
         {
             depresziety: 0.7,
@@ -64,9 +67,13 @@ export default {
     COLOUR_WALL: 0x999999,
     COLOUR_CHARACTER_BODY: 0x555577,
 
-    CHAIR_POSITION,
-    CHARACTER_INITIAL_POSITION,
+    CHARACTER_ENERGY_GAIN,
     CHARACTER_INITIAL_STATE,
+    CHARACTER_DEPRESZIETY_EFFECT_ON_ENERGY_LEVEL: -0.1,
+    CHARACTER_IGITATION_EFFECT_ON_ENERGY_LEVEL: -0.1,
+
+    CHARACTER_INITIAL_POSITION,
+    CHAIR_POSITION,
     FIREPLACE_POSITION: { x: -HOUSE_LENGTH / 2 + 0.5, y: 0.5, z: 3 },
     // Put it behind the character on the wall: it's broken, like them, and
     // they're ignoring it despite being right next to it.

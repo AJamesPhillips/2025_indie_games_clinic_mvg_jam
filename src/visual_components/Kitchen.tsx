@@ -40,6 +40,27 @@ export const Kitchen = ({ scene }: { scene: THREE.Scene | undefined }) =>
         kitchen.add(sink_mesh)
 
 
+        function spawn_dish()
+        {
+            console.log("Spawning dish")
+            const dish_geometry = new THREE.CylinderGeometry(0.1, 0.1, 0.02, 32)
+            const dish_material = new THREE.MeshStandardMaterial({ color: 0xffffff })
+            const dish_mesh = new THREE.Mesh(dish_geometry, dish_material)
+            dish_mesh.position.set(
+                SINK_AND_DISHES_POSITION.x + (Math.random() - 0.5) * (SINK_SIZE.x - 0.1),
+                SINK_AND_DISHES_POSITION.y + SINK_SIZE.y / 2 + 0.01,
+                SINK_AND_DISHES_POSITION.z + (Math.random() - 0.5) * (SINK_SIZE.z - 0.1)
+            )
+            kitchen.add(dish_mesh)
+        }
+
+
+        setInterval(() =>
+        {
+            spawn_dish()
+        }, 1000)
+
+
         // Cleanup on unmount
         return () =>
         {
