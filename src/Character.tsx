@@ -57,8 +57,14 @@ export const Character = ({ scene }: { scene: THREE.Scene | undefined }) =>
 
         const unsub_animation_tick = pub_sub.sub("animation_tick", _ =>
         {
-            set_bump({})
-            character.position.x += Math.min((target_x.current - character.position.x) * 0.1, smoothing.current)
+            set_bump({}) // allows/forces the debug UI to update
+            const diff = target_x.current - character.position.x
+            if (Math.abs(diff) < 0.01)
+            {
+                character.position.x = target_x.current
+                return
+            }
+            character.position.x += Math.min(diff * 0.15, smoothing.current)
         })
 
         // Cleanup on unmount
@@ -71,7 +77,7 @@ export const Character = ({ scene }: { scene: THREE.Scene | undefined }) =>
         }
     }, [scene])
 
-    return <div style={{ position: "absolute", bottom: 10, left: 10, color: "white" }}>
+    return <div style={{ position: "absolute", bottom: 10, left: 10, color: "white", textAlign: "left" }}>
         Character position x {character.position.x.toFixed(2)} (target {target_x.current.toFixed(2)})<br />
         Smoothing {smoothing.current.toFixed(2)}
         (target_x.current - character.position.x) {((target_x.current - character.position.x) * 0.1).toFixed(4)}

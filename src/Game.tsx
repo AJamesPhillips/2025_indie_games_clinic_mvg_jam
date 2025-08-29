@@ -6,6 +6,7 @@ import { Audio } from "./Audio"
 import { Chair } from "./Chair"
 import { Character } from "./Character"
 import { ControlsManager } from "./ControlsManager"
+import { FirePlace } from "./FirePlace"
 import "./Game.css"
 import { House } from "./House"
 import { Lighting } from "./Lighting"
@@ -62,6 +63,9 @@ export const Game = () =>
         }
         camera.lookAt(0, 0, 0)
 
+        const camera_rotation_axis = new THREE.Vector3(0, 0, 1) // Z axis
+
+
         // Add axes helper
         const axes_helper = new THREE.AxesHelper(5)
         scene.add(axes_helper)
@@ -91,6 +95,9 @@ export const Game = () =>
             const elapsed_seconds = clock.getElapsedTime()
             pub_sub.pub("animation_tick", { delta_seconds, elapsed_seconds })
 
+            // Rotate camera about its own axis of view direction
+            // camera.up.applyAxisAngle(camera_rotation_axis, -0.005)
+
             renderer.render(scene, camera)
         }
         animate()
@@ -101,11 +108,11 @@ export const Game = () =>
         {
             const width = window.innerWidth
             const height = window.innerHeight
+            const aspect = width / height
 
-            if (camera instanceof THREE.PerspectiveCamera) camera.aspect = width / height
+            if (camera instanceof THREE.PerspectiveCamera) camera.aspect = aspect
             else if (camera instanceof THREE.OrthographicCamera)
             {
-                const aspect = width / height
                 camera.left = -orthographic_size * aspect
                 camera.right = orthographic_size * aspect
             }
@@ -132,6 +139,14 @@ export const Game = () =>
         <House scene={scene} />
         <Character scene={scene} />
         <Chair scene={scene} />
+        <FirePlace scene={scene} />
+        {/* <Clock scene={scene} />
+        <Bed scene={scene} />
+        <SinkAndDishes scene={scene} />
+        <RubbishBin scene={scene} />
+        <Sneakers scene={scene} />
+        <Door scene={scene} />
+        <WindowAndBlind scene={scene} /> */}
         <UIEmotionalState scene={scene} />
         <CharacterState />
     </>

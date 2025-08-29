@@ -9,23 +9,28 @@ const CHARACTER_INITIAL_STATE = {
     habit_pattern_layers: [
         {
             depresziety: 0.8,
-            equanimity: 0.1,
+            equanimity: 0.05,
             igitation: 0.1,
         },
         {
-            depresziety: 0.6,
-            equanimity: 0.2,
-            igitation: 0.2,
+            depresziety: 0.7,
+            equanimity: 0.1,
+            igitation: 0.15,
         },
         {
-            depresziety: 0.4,
-            equanimity: 0.4,
+            depresziety: 0.6,
+            equanimity: 0.15,
             igitation: 0.2,
         },
         {
             depresziety: 0.3,
-            equanimity: 0.5,
-            igitation: 0.2,
+            equanimity: 0.2,
+            igitation: 0.5,
+        },
+        {
+            depresziety: 0.35,
+            equanimity: 0.35,
+            igitation: 0.3,
         },
         {
             depresziety: 0.1,

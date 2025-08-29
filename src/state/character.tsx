@@ -5,6 +5,12 @@ import { clamp } from "../utils/clamp"
 import pub_sub from "./pub_sub"
 
 
+export interface HabitualPattern
+{
+    depresziety: { current: number, target: number }
+    equanimity: { current: number, target: number }
+    igitation: { current: number, target: number }
+}
 
 export interface HabitPatternLayer
 {
@@ -15,9 +21,23 @@ export interface HabitPatternLayer
 
 const { HOUSE_LENGTH, CHARACTER_INITIAL_STATE } = CONSTANTS
 
+
+export function get_default_habitual_patten(state: typeof CHARACTER_INITIAL_STATE): HabitualPattern
+{
+    const layer = state.habit_pattern_layers[0]!
+    return {
+        depresziety: { current: layer.depresziety, target: layer.depresziety },
+        equanimity: { current: layer.equanimity, target: layer.equanimity },
+        igitation: { current: layer.igitation, target: layer.igitation },
+    }
+}
+
+
 export function CharacterState()
 {
     const [state, set_state] = useState(CHARACTER_INITIAL_STATE)
+
+    const habitual_ref = useRef<HabitualPattern>(get_default_habitual_patten(CHARACTER_INITIAL_STATE))
 
     let movement_speed = 0.02
     const layer = state.habit_pattern_layers[0]!
@@ -34,6 +54,7 @@ export function CharacterState()
         const igitation_movement = clamp(state.current_emotional_state - igitation_start, 0, 1) / layer.igitation
         movement_speed += 0.6 * igitation_movement
     }
+
 
     const movement_speed_ref = useRef(movement_speed)
     movement_speed_ref.current = movement_speed
@@ -69,12 +90,57 @@ export function CharacterState()
 
     useEffect(() =>
     {
+        habitual_ref.current.depresziety.target = layer.depresziety
+        habitual_ref.current.equanimity.target = layer.equanimity
+        habitual_ref.current.igitation.target = layer.igitation
+
         pub_sub.pub("emotional_state", {
             habit_pattern_layers: state.habit_pattern_layers,
-            current: state.current_emotional_state,
+            transient_emotion: state.current_emotional_state,
             movement_speed,
         })
-    }, [state.habit_pattern_layers, state.current_emotional_state])
+
+        // Note that at the moment we don't change state.habit_pattern_layers
+        // ever, but adding here just in case we do in future.
+    }, [layer, state.current_emotional_state, state.habit_pattern_layers])
+
+
+    useEffect(() =>
+    {
+        // Smoothly move current to target
+        const SMOOTHING = 0.1
+        const unsub_animation_tick = pub_sub.sub("animation_tick", _ =>
+        {
+            const habitual = habitual_ref.current
+            const { depresziety, equanimity, igitation } = habitual
+
+            if (depresziety.current === depresziety.target &&
+                equanimity.current === equanimity.target &&
+                igitation.current === igitation.target) return
+
+            depresziety.current += (depresziety.target - depresziety.current) * SMOOTHING
+            equanimity.current += (equanimity.target - equanimity.current) * SMOOTHING
+            igitation.current += (igitation.target - igitation.current) * SMOOTHING
+
+            if (Math.abs(depresziety.current - depresziety.target) < 0.001)
+            {
+                depresziety.current = depresziety.target
+            }
+            if (Math.abs(equanimity.current - equanimity.target) < 0.001)
+            {
+                equanimity.current = equanimity.target
+            }
+            if (Math.abs(igitation.current - igitation.target) < 0.001)
+            {
+                igitation.current = igitation.target
+            }
+
+            pub_sub.pub("emotional_state:habitual", habitual)
+        })
+
+        return () => unsub_animation_tick()
+    })
+
 
     return <div style={{ position: "absolute", top: 0, left: 0, color: "white", padding: 10 }}>
         {`Position: ${state.position.x.toFixed(2)} | Emotional State: ${state.current_emotional_state.toFixed(2)} | movement_speed: ${movement_speed.toFixed(2)}`}

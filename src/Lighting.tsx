@@ -10,7 +10,7 @@ export const Lighting = ({ scene }: { scene: THREE.Scene | undefined }) =>
         if (!scene) return
 
         // Add lights
-        const light_ambient = new THREE.AmbientLight(0x404040) // soft white light
+        const light_ambient = new THREE.AmbientLight(0x404040) // dim white light
         scene.add(light_ambient)
 
         const light_directional = new THREE.DirectionalLight(0xffffff, 0.5)

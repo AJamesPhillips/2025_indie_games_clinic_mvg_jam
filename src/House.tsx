@@ -1,6 +1,6 @@
+import { useEffect } from "preact/hooks"
 import * as THREE from "three"
 
-import { useEffect } from "preact/hooks"
 import CONSTANTS from "./constants"
 
 

@@ -1,4 +1,4 @@
-import { HabitPatternLayer } from "../character"
+import { HabitPatternLayer, HabitualPattern } from "../character"
 
 export interface PublishableEvents
 {
@@ -23,9 +23,10 @@ export interface PublishableEvents
     emotional_state:
     {
         habit_pattern_layers: HabitPatternLayer[]
-        current: number
+        transient_emotion: number
         movement_speed: number
     }
+    "emotional_state:habitual": HabitualPattern
 
     character_position:
     {
