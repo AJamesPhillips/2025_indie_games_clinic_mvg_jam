@@ -1,6 +1,6 @@
 import * as THREE from "three"
 
-import { useEffect } from "preact/hooks"
+import { useEffect, useState } from "preact/hooks"
 import CONSTANTS from "./constants"
 import pub_sub from "./state/pub_sub"
 
@@ -9,13 +9,18 @@ const { CHARACTER_HEIGHT, CHARACTER_WIDTH, CHARACTER_BODY_HEAD_RATIO } = CONSTAN
 const head_height = CHARACTER_HEIGHT * CHARACTER_BODY_HEAD_RATIO
 const body_height = CHARACTER_HEIGHT - head_height
 
+const character = new THREE.Group()
+const target_x = { current: 0 }
+const smoothing = { current: 0.1 }
 export const Character = ({ scene }: { scene: THREE.Scene | undefined }) =>
 {
+
+    const [bump, set_bump] = useState({})
+
     useEffect(() =>
     {
         if (!scene) return
 
-        const character = new THREE.Group()
         character.position.set(0, 0, 3)
         scene.add(character)
 
@@ -33,19 +38,37 @@ export const Character = ({ scene }: { scene: THREE.Scene | undefined }) =>
         head.position.y = body_height + head_height
         character.add(head)
 
-        const un_sub = pub_sub.sub("key_down", key =>
+
+        const unsub_character_position = pub_sub.sub("character_position", state =>
         {
-            if (key === "ArrowUp") character.position.x += 0.1
-            if (key === "ArrowDown") character.position.x -= 0.1
+            target_x.current = state.x
+        })
+
+
+        const unsub_emotional_state = pub_sub.sub("emotional_state", state =>
+        {
+            smoothing.current = state.movement_speed
+        })
+
+        const unsub_animation_tick = pub_sub.sub("animation_tick", _ =>
+        {
+            set_bump({})
+            character.position.x += Math.min((target_x.current - character.position.x) * 0.1, smoothing.current)
         })
 
         // Cleanup on unmount
         return () =>
         {
             scene.remove(character)
-            un_sub()
+            unsub_character_position()
+            unsub_emotional_state()
+            unsub_animation_tick()
         }
     }, [scene])
 
-    return null
+    return <div style={{ position: "absolute", bottom: 10, left: 10, color: "white" }}>
+        Character position x {character.position.x.toFixed(2)} (target {target_x.current.toFixed(2)})<br />
+        Smoothing {smoothing.current.toFixed(2)}
+        (target_x.current - character.position.x) {((target_x.current - character.position.x) * 0.1).toFixed(4)}
+    </div>
 }

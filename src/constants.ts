@@ -2,6 +2,7 @@
 export default {
     WALL_HEIGHT: 3,
     WALL_THICKNESS: 0.01,
+    HOUSE_LENTH: 20,
 
     CHARACTER_HEIGHT: 1.8,
     CHARACTER_WIDTH: 0.7,

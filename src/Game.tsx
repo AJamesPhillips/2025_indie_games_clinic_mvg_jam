@@ -8,6 +8,7 @@ import { ControlsManager } from "./ControlsManager"
 import "./Game.css"
 import { House } from "./House"
 import { Lighting } from "./Lighting"
+import { CharacterState } from "./state/character"
 import pub_sub from "./state/pub_sub"
 import { UIEmotionalState } from "./UIEmotionalState"
 
@@ -53,13 +54,6 @@ export const Game = () =>
         renderer.setSize(canvas.clientWidth, canvas.clientHeight)
         renderer.setPixelRatio(window.devicePixelRatio)
 
-        // Create blue sphere
-        const geometry_blue = new THREE.SphereGeometry(1, 64, 64)
-        const material_blue = new THREE.MeshLambertMaterial({ color: 0x6666ff })
-        const sphere_blue = new THREE.Mesh(geometry_blue, material_blue)
-        sphere_blue.position.set(5, 5, 0)
-        scene.add(sphere_blue)
-
 
         const clock = new THREE.Clock()
         // Animation loop
@@ -91,7 +85,6 @@ export const Game = () =>
 
         window.addEventListener("resize", handle_resize)
 
-
         // Cleanup
         return () => {
             window.removeEventListener("resize", handle_resize)
@@ -113,5 +106,6 @@ export const Game = () =>
         <House scene={scene} />
         <Character scene={scene} />
         <UIEmotionalState scene={scene} />
+        <CharacterState />
     </>
 }
