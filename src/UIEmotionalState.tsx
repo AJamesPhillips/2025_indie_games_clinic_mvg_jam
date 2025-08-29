@@ -4,7 +4,7 @@ import { useEffect } from "preact/hooks"
 import CONSTANTS from "./constants"
 import pub_sub from "./state/pub_sub"
 
-const { HOUSE_LENTH } = CONSTANTS
+const { HOUSE_LENGTH, CHARACTER_INITIAL_STATE } = CONSTANTS
 
 export const UIEmotionalState = ({ scene }: { scene: THREE.Scene | undefined }) =>
 {
@@ -12,17 +12,18 @@ export const UIEmotionalState = ({ scene }: { scene: THREE.Scene | undefined }) 
     {
         if (!scene) return
 
+        const layer = CHARACTER_INITIAL_STATE.habit_pattern_layers[0]!
         // depression & anxiety
-        const depresziety = { current: 1, target: 1 }
-        const equanimity = { current: 1, target: 1 }
+        const depresziety = { current: layer.depresziety, target: layer.depresziety }
+        const equanimity = { current: layer.equanimity, target: layer.equanimity }
         // irritation and agitation
-        const igitation = { current: 1, target: 1 }
-        const emotional_state = { current: 1, target: 1 }
+        const igitation = { current: layer.igitation, target: layer.igitation }
+        const emotional_state = { current: CHARACTER_INITIAL_STATE.current_emotional_state, target: CHARACTER_INITIAL_STATE.current_emotional_state }
 
 
         // Render roots of depresziety
         // For now just use a box and the thicker it is the worse the state
-        const depresziety_geometry = new THREE.BoxGeometry(HOUSE_LENTH, depresziety.current, depresziety.current)
+        const depresziety_geometry = new THREE.BoxGeometry(HOUSE_LENGTH, depresziety.current, depresziety.current)
         const depresziety_material = new THREE.MeshBasicMaterial({ color: 0x393222 })
         const depresziety_mesh = new THREE.Mesh(depresziety_geometry, depresziety_material)
         depresziety_mesh.position.set(-1, -1, 6)
@@ -46,7 +47,7 @@ export const UIEmotionalState = ({ scene }: { scene: THREE.Scene | undefined }) 
         const emotional_state_geometry = new THREE.BoxGeometry(1, 1, 1)
         const emotional_state_material = new THREE.MeshBasicMaterial({ color: 0x222222 })
         const emotional_state_mesh = new THREE.Mesh(emotional_state_geometry, emotional_state_material)
-        emotional_state_mesh.position.set((-HOUSE_LENTH / 2 + 0.5), 0.5, 3)
+        emotional_state_mesh.position.set((-HOUSE_LENGTH / 2 + 0.5), 0.5, 3)
         scene.add(emotional_state_mesh)
 
 
@@ -122,13 +123,13 @@ export const UIEmotionalState = ({ scene }: { scene: THREE.Scene | undefined }) 
 
 function create_wind_particles(scene: THREE.Scene)
 {
-    const START_X = HOUSE_LENTH
-    const END_X_ish = -HOUSE_LENTH
-    const END_X_FADE = 20
+    const START_X = HOUSE_LENGTH
+    const END_X_ish = -HOUSE_LENGTH*3
+    const END_X_FADE = 0
     const LENGTH = START_X - END_X_ish
     const source = new THREE.Vector3(START_X, 4, 0)
-    const PARTICLE_COUNT = 1000
-    const RADIUS = 1
+    const PARTICLE_COUNT = 100
+    const RADIUS = 4
 
     const geometry = new THREE.BufferGeometry()
     const positions = new Float32Array(PARTICLE_COUNT * 3)

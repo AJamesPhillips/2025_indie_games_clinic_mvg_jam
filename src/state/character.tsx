@@ -13,53 +13,27 @@ export interface HabitPatternLayer
     igitation: number
 }
 
-const { HOUSE_LENTH } = CONSTANTS
+const { HOUSE_LENGTH, CHARACTER_INITIAL_STATE } = CONSTANTS
 
 export function CharacterState()
 {
-    const initial_state = {
-        position: { x: 0 },
-        habit_pattern_layers: [
-            {
-                depresziety: 0.8,
-                equanimity: 0.1,
-                igitation: 0.0,
-            },
-            {
-                depresziety: 0.6,
-                equanimity: 0.2,
-                igitation: 0.2,
-            },
-            {
-                depresziety: 0.4,
-                equanimity: 0.4,
-                igitation: 0.2,
-            },
-            {
-                depresziety: 0.3,
-                equanimity: 0.5,
-                igitation: 0.2,
-            },
-            {
-                depresziety: 0.1,
-                equanimity: 0.8,
-                igitation: 0.1,
-            },
-        ] as HabitPatternLayer[],
-        current_emotional_state: 0,
-    }
-    const [state, set_state] = useState(initial_state)
+    const [state, set_state] = useState(CHARACTER_INITIAL_STATE)
 
-
-    let movement_speed = 0.05
+    let movement_speed = 0.02
     const layer = state.habit_pattern_layers[0]!
 
-    const depresziety_movement = 1 - (clamp(layer.depresziety - state.current_emotional_state, 0, 1) / layer.depresziety)
-    movement_speed += 0.1 * depresziety_movement
+    if (layer.depresziety)
+    {
+        const depresziety_movement = 1 - (clamp(layer.depresziety - state.current_emotional_state, 0, 1) / layer.depresziety)
+        movement_speed += 0.1 * depresziety_movement
+    }
 
-    const igitation_start = (1 - layer.igitation)
-    const igitation_movement = clamp(state.current_emotional_state - igitation_start, 0, 1) / layer.igitation
-    movement_speed += 0.6 * igitation_movement
+    if (layer.igitation)
+    {
+        const igitation_start = (1 - layer.igitation)
+        const igitation_movement = clamp(state.current_emotional_state - igitation_start, 0, 1) / layer.igitation
+        movement_speed += 0.6 * igitation_movement
+    }
 
     const movement_speed_ref = useRef(movement_speed)
     movement_speed_ref.current = movement_speed
@@ -80,12 +54,12 @@ export function CharacterState()
             })
             if (key === "ArrowLeft") set_state(s =>
             {
-                const position = { x: Math.max(s.position.x - movement_speed_ref.current, -HOUSE_LENTH/2 + 0.5) }
+                const position = { x: Math.max(s.position.x - movement_speed_ref.current, -HOUSE_LENGTH/2 + 0.5) }
                 return { ...s, position }
             })
             if (key === "ArrowRight") set_state(s =>
             {
-                const position = { x: Math.min(s.position.x + movement_speed_ref.current, HOUSE_LENTH/2 - 0.5) }
+                const position = { x: Math.min(s.position.x + movement_speed_ref.current, HOUSE_LENGTH/2 - 0.5) }
                 return { ...s, position }
             })
         })

@@ -3,6 +3,7 @@ import * as THREE from "three"
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js"
 
 import { Audio } from "./Audio"
+import { Chair } from "./Chair"
 import { Character } from "./Character"
 import { ControlsManager } from "./ControlsManager"
 import "./Game.css"
@@ -33,9 +34,8 @@ export const Game = () =>
 
         // Create camera
         const camera = new THREE.PerspectiveCamera(100, canvas.clientWidth / canvas.clientHeight, 0.1, 1000)
-        camera.position.z = 10
-        camera.position.y = 6
-        camera.position.x = 6
+        // camera.position.copy({ x: 6, y: 6, z: 10 })
+        camera.position.copy({ x: 2, y: 4, z: 10 })
         camera.lookAt(0, 0, 0)
 
         // Add axes helper
@@ -96,15 +96,18 @@ export const Game = () =>
         <canvas ref={canvas_ref} id="scene-3d"/>
         {/* <h3>Sit There?</h3> */}
 
-        {/* <button onClick={() => pub_sub.pub("audio", { play: true, playback_rate: 0.7 })}>Play Audio</button>
-        <button onClick={() => pub_sub.pub("audio", { play: false })}>Pause</button>
-        <button onClick={() => pub_sub.pub("audio", { playback_rate: 1.3 })}>Faster</button> */}
+        <div style={{ position: "absolute", top: 10, right: 10, color: "white", zIndex: 1 }}>
+            <button onClick={() => pub_sub.pub("audio", { play: true, playback_rate: 0.7 })}>Play Audio</button>
+            <button onClick={() => pub_sub.pub("audio", { play: false })}>Pause</button>
+            <button onClick={() => pub_sub.pub("audio", { playback_rate: 1.3 })}>Faster</button>
+        </div>
 
         <ControlsManager />
         <Audio />
         <Lighting scene={scene} />
         <House scene={scene} />
         <Character scene={scene} />
+        <Chair scene={scene} />
         <UIEmotionalState scene={scene} />
         <CharacterState />
     </>

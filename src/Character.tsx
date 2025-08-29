@@ -5,12 +5,17 @@ import CONSTANTS from "./constants"
 import pub_sub from "./state/pub_sub"
 
 
-const { CHARACTER_HEIGHT, CHARACTER_WIDTH, CHARACTER_BODY_HEAD_RATIO } = CONSTANTS
+const {
+    CHARACTER_HEIGHT,
+    CHARACTER_WIDTH,
+    CHARACTER_BODY_HEAD_RATIO,
+    CHARACTER_INITIAL_POSITION,
+} = CONSTANTS
 const head_height = CHARACTER_HEIGHT * CHARACTER_BODY_HEAD_RATIO
 const body_height = CHARACTER_HEIGHT - head_height
 
 const character = new THREE.Group()
-const target_x = { current: 0 }
+const target_x = { current: CHARACTER_INITIAL_POSITION.x }
 const smoothing = { current: 0.1 }
 export const Character = ({ scene }: { scene: THREE.Scene | undefined }) =>
 {
@@ -21,7 +26,7 @@ export const Character = ({ scene }: { scene: THREE.Scene | undefined }) =>
     {
         if (!scene) return
 
-        character.position.set(0, 0, 3)
+        character.position.copy(CHARACTER_INITIAL_POSITION)
         scene.add(character)
 
         const body = new THREE.Mesh(
