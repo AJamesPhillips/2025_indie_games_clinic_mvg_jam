@@ -1,12 +1,12 @@
+import { useEffect, useRef } from "preact/hooks"
 import * as THREE from "three"
 
-import { useEffect, useRef } from "preact/hooks"
-import CONSTANTS from "./constants"
-import { get_default_habitual_patten } from "./state/character"
-import pub_sub from "./state/pub_sub"
+import CONSTANTS from "../constants"
+import { get_default_habitual_patten } from "../state/character"
+import pub_sub from "../state/pub_sub"
 
 
-const { HOUSE_LENGTH, CHARACTER_INITIAL_STATE } = CONSTANTS
+const { FIREPLACE_POSITION, CHARACTER_INITIAL_STATE } = CONSTANTS
 
 export const FirePlace = ({ scene }: { scene: THREE.Scene | undefined }) =>
 {
@@ -35,7 +35,7 @@ export const FirePlace = ({ scene }: { scene: THREE.Scene | undefined }) =>
         const fireplace_geometry = new THREE.BoxGeometry(1, 1, 1)
         const fireplace_material = new THREE.MeshStandardMaterial({ color: 0x222222 })
         const fireplace_mesh = new THREE.Mesh(fireplace_geometry, fireplace_material)
-        fireplace_mesh.position.set((-HOUSE_LENGTH / 2 + 0.5), 0.5, 3)
+        fireplace_mesh.position.copy(FIREPLACE_POSITION)
         scene.add(fireplace_mesh)
 
 

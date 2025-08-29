@@ -1,7 +1,7 @@
 import { useEffect } from "preact/hooks"
 import * as THREE from "three"
 
-import CONSTANTS from "./constants"
+import CONSTANTS from "../constants"
 
 
 const { CHAIR_POSITION } = CONSTANTS

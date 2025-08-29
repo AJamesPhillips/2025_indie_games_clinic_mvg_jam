@@ -3,17 +3,23 @@ import * as THREE from "three"
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js"
 
 import { Audio } from "./Audio"
-import { Chair } from "./Chair"
-import { Character } from "./Character"
 import { ControlsManager } from "./ControlsManager"
-import { FirePlace } from "./FirePlace"
 import "./Game.css"
-import { House } from "./House"
 import { Lighting } from "./Lighting"
 import { CharacterState } from "./state/character"
 import pub_sub from "./state/pub_sub"
-import { VisClock } from "./VisClock"
-import { VisEmotionalState } from "./VisEmotionalState"
+import { Chair } from "./visual_components/Chair"
+import { Character } from "./visual_components/Character"
+import { Door } from "./visual_components/Door"
+import { FirePlace } from "./visual_components/FirePlace"
+import { House } from "./visual_components/House"
+import { Kitchen } from "./visual_components/Kitchen"
+import { Laundry } from "./visual_components/Laundry"
+import { RubbishBin } from "./visual_components/RubbishBin"
+import { Sneakers } from "./visual_components/Sneakers"
+import { VisClock } from "./visual_components/VisClock"
+import { VisEmotionalState } from "./visual_components/VisEmotionalState"
+import { WindowAndBlind } from "./visual_components/WindowAndBlind"
 
 
 const CAMERA_MOVE = true
@@ -42,8 +48,9 @@ export const Game = () =>
         // complicate hand drawn art assets so for the moment we'll explore
         // using an orthographic camera.
         const use_orthographic_camera = true
-        const orthographic_size = 7
+        const orthographic_size = 5.5
         let camera: THREE.PerspectiveCamera | THREE.OrthographicCamera
+        let camera_look_at = new THREE.Vector3(0, 0, 0)
         if (!use_orthographic_camera)
         {
             camera = new THREE.PerspectiveCamera(100, canvas.clientWidth / canvas.clientHeight, 0.1, 1000)
@@ -56,13 +63,15 @@ export const Game = () =>
             camera = new THREE.OrthographicCamera(
                 -orthographic_size * aspect, orthographic_size * aspect,
                 orthographic_size, -orthographic_size,
-                1, 1000
+                -3, 1000
             )
             // Orthographic view requires this position so that we can hide what's
             // behind the door
-            camera.position.copy({ x: -2, y: 4, z: 10 })
+            // camera.position.copy({ x: -2, y: 4, z: 10 })
+            camera.position.copy({ x: -2, y: 2, z: 8 })
+            camera_look_at.x = 2
         }
-        camera.lookAt(0, 0, 0)
+        camera.lookAt(...camera_look_at.toArray())
 
         const camera_rotation_axis = new THREE.Vector3(0, 0, 1) // Z axis
 
@@ -72,7 +81,7 @@ export const Game = () =>
         scene.add(axes_helper)
 
         const controls = new OrbitControls(camera, canvas)
-        controls.target.set(0, 0, 0)
+        controls.target.copy(camera_look_at)
         controls.update()
 
         // Create renderer
@@ -97,7 +106,7 @@ export const Game = () =>
             pub_sub.pub("animation_tick", { delta_seconds, elapsed_seconds })
 
             // Rotate camera about its own axis of view direction
-            // camera.up.applyAxisAngle(camera_rotation_axis, -0.005)
+            // camera.up.applyAxisAngle(camera_rotation_axis, 0.005)
 
             renderer.render(scene, camera)
         }
@@ -142,12 +151,13 @@ export const Game = () =>
         <Chair scene={scene} />
         <FirePlace scene={scene} />
         <VisClock scene={scene} />
-        {/* <Bed scene={scene} />
-        <SinkAndDishes scene={scene} />
+        {/* <Bed scene={scene} /> */}
+        <Kitchen scene={scene} />
         <RubbishBin scene={scene} />
+        <Laundry scene={scene} />
         <Sneakers scene={scene} />
         <Door scene={scene} />
-        <WindowAndBlind scene={scene} /> */}
+        <WindowAndBlind scene={scene} />
         <VisEmotionalState scene={scene} />
         <CharacterState />
     </>

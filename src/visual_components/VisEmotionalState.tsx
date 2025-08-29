@@ -1,9 +1,9 @@
 import { useEffect, useRef } from "preact/hooks"
 import * as THREE from "three"
 
-import CONSTANTS from "./constants"
-import { get_default_habitual_patten } from "./state/character"
-import pub_sub from "./state/pub_sub"
+import CONSTANTS from "../constants"
+import { get_default_habitual_patten } from "../state/character"
+import pub_sub from "../state/pub_sub"
 
 const { HOUSE_LENGTH, CHARACTER_INITIAL_STATE } = CONSTANTS
 

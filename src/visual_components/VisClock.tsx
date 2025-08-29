@@ -1,7 +1,7 @@
+import { useEffect } from "preact/hooks"
 import * as THREE from "three"
 
-import { useEffect } from "preact/hooks"
-import CONSTANTS from "./constants"
+import CONSTANTS from "../constants"
 
 
 const { CLOCK_POSITION } = CONSTANTS
@@ -16,7 +16,7 @@ export const VisClock = ({ scene }: { scene: THREE.Scene | undefined }) =>
         const clock_geometry = new THREE.CircleGeometry(0.35, 32)
         const clock_material = new THREE.MeshStandardMaterial({ color: 0xffffff })
         const clock_mesh = new THREE.Mesh(clock_geometry, clock_material)
-        clock_mesh.position.set(CLOCK_POSITION.x, CLOCK_POSITION.y, CLOCK_POSITION.z)
+        clock_mesh.position.copy(CLOCK_POSITION)
         scene.add(clock_mesh)
 
         // Clock hands

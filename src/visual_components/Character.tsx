@@ -1,46 +1,56 @@
+import { useEffect, useState } from "preact/hooks"
 import * as THREE from "three"
 
-import { useEffect, useState } from "preact/hooks"
-import CONSTANTS from "./constants"
-import pub_sub from "./state/pub_sub"
+import CONSTANTS from "../constants"
+import pub_sub from "../state/pub_sub"
 
 
 const {
     CHARACTER_HEIGHT,
     CHARACTER_WIDTH,
-    CHARACTER_BODY_HEAD_RATIO,
+    CHARACTER_HEAD_TO_HEIGHT_RATIO,
+    CHARACTER_BODY_TO_HEIGHT_RATIO,
     CHARACTER_INITIAL_POSITION,
 } = CONSTANTS
-const head_height = CHARACTER_HEIGHT * CHARACTER_BODY_HEAD_RATIO
-const body_height = CHARACTER_HEIGHT - head_height
+const head_height = CHARACTER_HEIGHT * CHARACTER_HEAD_TO_HEIGHT_RATIO
+const body_height = CHARACTER_HEIGHT * CHARACTER_BODY_TO_HEIGHT_RATIO
+const leg_height = CHARACTER_HEIGHT - (head_height + body_height)
 
-const character = new THREE.Group()
 const target_x = { current: CHARACTER_INITIAL_POSITION.x }
 const smoothing = { current: 0.1 }
 export const Character = ({ scene }: { scene: THREE.Scene | undefined }) =>
 {
 
     const [bump, set_bump] = useState({})
+    let character = new THREE.Group() // to be set in useEffect
 
     useEffect(() =>
     {
         if (!scene) return
 
+        character = new THREE.Group()
         character.position.copy(CHARACTER_INITIAL_POSITION)
         scene.add(character)
 
-        const body = new THREE.Mesh(
-            new THREE.CapsuleGeometry(CHARACTER_WIDTH/2, body_height/2, 4, 8),
-            new THREE.MeshStandardMaterial({ color: 0x00ff00 })
+        const legs = new THREE.Mesh(
+            new THREE.CapsuleGeometry(CHARACTER_WIDTH / 2, leg_height / 2, 4, 8),
+            new THREE.MeshStandardMaterial({ color: 0x777777 })
         )
-        body.position.y = body_height/2
+        legs.position.y = leg_height / 2
+        character.add(legs)
+
+        const body = new THREE.Mesh(
+            new THREE.CapsuleGeometry(CHARACTER_WIDTH / 2, body_height / 2, 4, 8),
+            new THREE.MeshStandardMaterial({ color: 0x777777 })
+        )
+        body.position.y = leg_height + body_height / 2
         character.add(body)
 
         const head = new THREE.Mesh(
             new THREE.SphereGeometry(head_height, 16, 16),
-            new THREE.MeshStandardMaterial({ color: 0xffcc99 })
+            new THREE.MeshStandardMaterial({ color: 0xcccccc })
         )
-        head.position.y = body_height + head_height
+        head.position.y = leg_height + body_height + head_height / 2
         character.add(head)
 
 
