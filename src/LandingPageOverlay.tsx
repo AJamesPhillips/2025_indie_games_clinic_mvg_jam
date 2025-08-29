@@ -21,12 +21,17 @@ export const LandingPageOverlay = () =>
         <div class={`landing-page-overlay ${show_landing_page ? "visible" : "hidden"}`}>
             <h1>Can I Start to Live?</h1>
             <p>
-                A music video game
-                of <a href="https://goslins.com/how-long-are-you-just-gonna-sit-there.php">
-                “How Long are You Just Going to Sit There?”</a> by The Goslins
+                A music video game of<br/>
+                <a href="https://goslins.com/how-long-are-you-just-gonna-sit-there.php">
+                “How Long are You Just Going to Sit There?”</a><br/>
+                by The Goslins
             </p>
 
-            <h3>Can you get up and out of the house?</h3>
+            <p>
+                When every day life feels impossible, overwhelming...<br/>
+                <b>Do you have what it takes to get up and get living?</b>
+            </p>
+
             <button onClick={() => pub_sub.pub("game_menu", "playing")}>Click to start</button>
         </div>
     )
