@@ -29,7 +29,7 @@ export const Laundry = ({ scene }: { scene: THREE.Scene | undefined }) =>
         laundry_items.current = new LaundryItems(laundry)
         laundry_items.current.update_laundry_items(20) // start with some laundry
 
-        const unsub_handle_character_task = handle_character_task(laundry_machine_mesh.position.x, set_laundry_count_target, laundry_items.current.MAX_LAUNDRY)
+        const unsub_handle_character_task = handle_character_task(laundry_machine_mesh.position.x, "laundry", set_laundry_count_target, laundry_items.current.MAX_LAUNDRY)
 
         // Cleanup on unmount
         return () =>

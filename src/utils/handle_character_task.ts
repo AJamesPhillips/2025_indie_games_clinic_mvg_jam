@@ -1,14 +1,44 @@
 import { StateUpdater } from "preact/hooks"
 
 import CONSTANTS from "../constants"
+import { WORK_TYPE } from "../state/interface"
 import pub_sub from "../state/pub_sub"
 
 
-export function handle_character_task(x_location: number, set_item_count: StateUpdater<number>, max_value: number)
+interface CandidateTask
+{
+    elapsed_seconds: number
+    proximity: number
+    task: WORK_TYPE
+    success: boolean
+}
+const tasks_to_publish: { [elapsed_seconds: string]:  CandidateTask } = {}
+function submit_canditate_task_for_publishing(candidate_task: CandidateTask)
+{
+    const existing = tasks_to_publish[candidate_task.elapsed_seconds]
+    if (!existing || (candidate_task.proximity < existing.proximity) || (candidate_task.success && !existing.success))
+    {
+        tasks_to_publish[candidate_task.elapsed_seconds] = candidate_task
+    }
+}
+
+function publish_tasks()
+{
+    Object.entries(tasks_to_publish).forEach(([key, task]) =>
+    {
+        pub_sub.pub("character_work", task)
+        // Clear the task
+        delete tasks_to_publish[key]
+    })
+}
+
+
+export function handle_character_task(x_location: number, task: WORK_TYPE, set_item_count: StateUpdater<number>, max_value: number)
 {
     const character_position = { ...CONSTANTS.CHARACTER_INITIAL_POSITION }
 
-    const unsub_character_position = pub_sub.sub("character_position", position => {
+    const unsub_character_position = pub_sub.sub("character_position", position =>
+    {
         character_position.x = position.x
     })
 
@@ -16,33 +46,51 @@ export function handle_character_task(x_location: number, set_item_count: StateU
     let last_generated_at = 0
     const time_to_remove_1 = 1000 // ms
     const time_to_generate_1 = 5000 // ms
-    const unsub_animation_tick = pub_sub.sub("animation_tick", _ => {
-        const distance = Math.abs(x_location - character_position.x)
-        if (distance < 1.5)
+    const unsub_animation_tick = pub_sub.sub("animation_tick", ({ elapsed_seconds }) =>
+    {
+        const proximity = Math.abs(x_location - character_position.x)
+        if (proximity < 1)
         {
-            set_item_count(current_target =>
+            set_item_count(item_count =>
             {
-                if (last_removed_at < Date.now() - time_to_remove_1 && current_target > 0) {
+                let success = false
+                if (last_removed_at < Date.now() - time_to_remove_1 && item_count > 0)
+                {
                     last_removed_at = Date.now()
-                    --current_target
+                    --item_count
+                    success = true
                 }
-                return current_target
+
+                submit_canditate_task_for_publishing({ elapsed_seconds, proximity, task, success })
+                return item_count
             })
+
+            return
         }
-        else if (last_generated_at < Date.now() - time_to_generate_1)
+
+        submit_canditate_task_for_publishing({ elapsed_seconds, proximity, task: false, success: false })
+
+        if (last_generated_at < Date.now() - time_to_generate_1)
         {
-            set_item_count(current_target =>
+            set_item_count(item_count =>
             {
                 last_generated_at = Date.now()
-                current_target = Math.min(current_target + 1, max_value)
-                return current_target
+                item_count = Math.min(item_count + 1, max_value)
+                return item_count
             })
         }
     })
+
+
+    // This pattern means that it will get called multiple times, but should
+    // result in only one series of tasks being published per simulation step.
+    const unsub_simulation_step = pub_sub.sub("simulation_step", publish_tasks)
+
 
     return () =>
     {
         unsub_character_position()
         unsub_animation_tick()
+        unsub_simulation_step()
     }
 }

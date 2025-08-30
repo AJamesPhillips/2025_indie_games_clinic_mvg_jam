@@ -1,4 +1,4 @@
-import { HabitPatternLayer, HabitualPattern } from "../interface"
+import { HabitPatternLayer, HabitualPattern, WORK_TYPE } from "../interface"
 
 export interface PublishableEvents
 {
@@ -34,4 +34,10 @@ export interface PublishableEvents
     "emotional_state:habitual": HabitualPattern
 
     character_position: { x: number }
+
+    character_work:
+    {
+        task: WORK_TYPE
+        success: boolean
+    }
 }

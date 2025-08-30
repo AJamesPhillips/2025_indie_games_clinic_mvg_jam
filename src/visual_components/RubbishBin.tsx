@@ -5,7 +5,7 @@ import CONSTANTS from "../constants"
 import { handle_character_task } from "../utils/handle_character_task"
 
 
-const { RUBBISH_BIN_SIZE, RUBBISH_BIN_POSITION, CHARACTER_INITIAL_POSITION } = CONSTANTS
+const { RUBBISH_BIN_SIZE, RUBBISH_BIN_POSITION } = CONSTANTS
 const RECYCLING_BIN_POSITION = {
     ...RUBBISH_BIN_POSITION,
     x: RUBBISH_BIN_POSITION.x - RUBBISH_BIN_SIZE.radius * 2 - 0.1
@@ -41,7 +41,7 @@ export const RubbishBin = ({ scene }: { scene: THREE.Scene | undefined }) =>
         rubbish.current = new Rubbish(bins)
         rubbish.current.update_rubbish(rubbish_count_target)
 
-        const unsub_handle_character_task = handle_character_task(rubbish_bin_mesh.position.x, set_rubbish_count_target, rubbish.current.MAX_RUBBISH)
+        const unsub_handle_character_task = handle_character_task(rubbish_bin_mesh.position.x, "rubbish", set_rubbish_count_target, rubbish.current.MAX_RUBBISH)
 
 
         // Cleanup on unmount

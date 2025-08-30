@@ -48,7 +48,7 @@ export const Kitchen = ({ scene }: { scene: THREE.Scene | undefined }) =>
         dishes.current = new Dishes(kitchen)
         dishes.current.update_dishes(dish_count_target)
 
-        const unsub_handle_character_task = handle_character_task(sink_mesh.position.x, set_dish_count_target, dishes.current.MAX_DISHES)
+        const unsub_handle_character_task = handle_character_task(sink_mesh.position.x, "dishes", set_dish_count_target, dishes.current.MAX_DISHES)
 
 
         // Cleanup on unmount

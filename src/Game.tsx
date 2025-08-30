@@ -113,7 +113,9 @@ export const Game = () =>
             simulation_accumulator += delta_seconds
             while (simulation_accumulator >= SIMULATION_STEP)
             {
-                pub_sub.pub("simulation_step", { step: SIMULATION_STEP })
+                // Ensure that the `animation_tick` event has been fully processed
+                // before publishing any `simulation_step` events
+                setTimeout(() => pub_sub.pub("simulation_step", { step: SIMULATION_STEP }), 0)
                 simulation_accumulator -= SIMULATION_STEP
             }
 
