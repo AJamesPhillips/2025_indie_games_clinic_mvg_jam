@@ -11,14 +11,14 @@ export interface ICharacterState
 
 export interface HabitualPattern
 {
-    depresziety: { current: number, target: number }
+    depresxiety: { current: number, target: number }
     equanimity: { current: number, target: number }
     igitation: { current: number, target: number }
 }
 
 export interface HabitPatternLayer
 {
-    depresziety: number
+    depresxiety: number
     equanimity: number
     igitation: number
 }

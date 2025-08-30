@@ -24,7 +24,7 @@ export const FirePlace = ({ scene }: { scene: THREE.Scene | undefined }) =>
         // Fire place
         // Render emotional state
         // Experiment with using a box for a fire place and when
-        // emotional_state.current is <= depresziety.current then the fire is
+        // emotional_state.current is <= depresxiety.current then the fire is
         // between out, then embers, then bigger embers and choking black smoke
         // then when emotional_state.current is >= (1 - igitation.current) then
         // the fire is roaring out of control with big flames and sparks flying
@@ -53,12 +53,12 @@ export const FirePlace = ({ scene }: { scene: THREE.Scene | undefined }) =>
         const SMOOTHING = 0.1
         const unsub_animation_tick = pub_sub.sub("animation_tick", _ =>
         {
-            const { depresziety, igitation } = habitual_ref.current
+            const { depresxiety, igitation } = habitual_ref.current
 
             emotional_state.current += (emotional_state.target - emotional_state.current) * SMOOTHING
 
             // Update emotional state mesh colour
-            if (emotional_state.current <= depresziety.current)
+            if (emotional_state.current <= depresxiety.current)
             {
                 // Fire is out or embers
                 fireplace_mesh.material.color.set(0x222222)

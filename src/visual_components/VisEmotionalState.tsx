@@ -15,13 +15,13 @@ export const VisEmotionalState = ({ scene }: { scene: THREE.Scene | undefined })
     {
         if (!scene) return
 
-        // Render roots of depresziety
+        // Render roots of depresxiety
         // For now just use a box and the thicker it is the worse the state
-        const depresziety_geometry = new THREE.BoxGeometry(HOUSE_LENGTH, habitual_ref.current.depresziety.current, habitual_ref.current.depresziety.current)
-        const depresziety_material = new THREE.MeshBasicMaterial({ color: 0x393222 })
-        const depresziety_mesh = new THREE.Mesh(depresziety_geometry, depresziety_material)
-        depresziety_mesh.position.set(-1, -1, 6)
-        scene.add(depresziety_mesh)
+        const depresxiety_geometry = new THREE.BoxGeometry(HOUSE_LENGTH, habitual_ref.current.depresxiety.current, habitual_ref.current.depresxiety.current)
+        const depresxiety_material = new THREE.MeshBasicMaterial({ color: 0x393222 })
+        const depresxiety_mesh = new THREE.Mesh(depresxiety_geometry, depresxiety_material)
+        depresxiety_mesh.position.set(-1, -1, 6)
+        scene.add(depresxiety_mesh)
 
 
         // Render whirlwind of igitation
@@ -36,14 +36,14 @@ export const VisEmotionalState = ({ scene }: { scene: THREE.Scene | undefined })
 
         const unsub_animation_tick = pub_sub.sub("animation_tick", _ =>
         {
-            const { depresziety, igitation } = habitual_ref.current
+            const { depresxiety, igitation } = habitual_ref.current
 
-            // Update depresziety mesh
-            depresziety_mesh.scale.x = Math.max(depresziety.current, 0.1)
-            depresziety_mesh.scale.y = Math.max(depresziety.current, 0.1)
-            depresziety_mesh.scale.z = Math.max(depresziety.current, 0.1)
-            depresziety_mesh.position.y = depresziety_mesh.scale.y / 2 - 1
-            depresziety_mesh.position.z = depresziety_mesh.scale.z / 2 + 6
+            // Update depresxiety mesh
+            depresxiety_mesh.scale.x = Math.max(depresxiety.current, 0.1)
+            depresxiety_mesh.scale.y = Math.max(depresxiety.current, 0.1)
+            depresxiety_mesh.scale.z = Math.max(depresxiety.current, 0.1)
+            depresxiety_mesh.position.y = depresxiety_mesh.scale.y / 2 - 1
+            depresxiety_mesh.position.z = depresxiety_mesh.scale.z / 2 + 6
 
 
             // Update igitation mesh
@@ -56,9 +56,9 @@ export const VisEmotionalState = ({ scene }: { scene: THREE.Scene | undefined })
             unsub_emotional_state_habitual()
             unsub_animation_tick()
 
-            scene.remove(depresziety_mesh)
-            depresziety_geometry.dispose()
-            depresziety_material.dispose()
+            scene.remove(depresxiety_mesh)
+            depresxiety_geometry.dispose()
+            depresxiety_material.dispose()
 
             wind.remove()
         }
