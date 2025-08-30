@@ -18,14 +18,15 @@ export const VisEmotionalState = ({ scene }: { scene: THREE.Scene | undefined })
         const depresxiety_material = new THREE.MeshBasicMaterial({ color: 0x393222 })
         const depresxiety_mesh = new THREE.Mesh(depresxiety_geometry, depresxiety_material)
         depresxiety_mesh.position.set(-1, -1, 6)
-        scene.add(depresxiety_mesh)
+        // scene.add(depresxiety_mesh)
 
 
         // Render whirlwind of igitation
         const wind = create_wind_particles(scene)
 
 
-        const unsub_animation_tick = pub_sub.sub("animation_tick", _ =>
+        const wind_strength = { target: 1 }
+        const unsub_character_state = pub_sub.sub("character_state", state =>
         {
             // Update depresxiety mesh
             // depresxiety_mesh.scale.x = Math.max(depresxiety.current, 0.1)
@@ -34,15 +35,19 @@ export const VisEmotionalState = ({ scene }: { scene: THREE.Scene | undefined })
             depresxiety_mesh.position.y = depresxiety_mesh.scale.y / 2 - 1
             depresxiety_mesh.position.z = depresxiety_mesh.scale.z / 2 + 6
 
+            wind_strength.target = state.depresxiety
+        })
 
-            // // Update igitation mesh
-            // wind.update(igitation.current)
+        const unsub_animation_tick = pub_sub.sub("animation_tick", _ =>
+        {
+            wind.update(wind_strength.target)
         })
 
         // Cleanup on unmount
         return () =>
         {
             // unsub_emotional_state_habitual()
+            unsub_character_state()
             unsub_animation_tick()
 
             scene.remove(depresxiety_mesh)
@@ -60,11 +65,11 @@ export const VisEmotionalState = ({ scene }: { scene: THREE.Scene | undefined })
 function create_wind_particles(scene: THREE.Scene)
 {
     const START_X = HOUSE_LENGTH
-    const END_X_ish = -HOUSE_LENGTH*3
+    const END_X_ish = -HOUSE_LENGTH * (CONSTANTS.USE_ORTHOGRAPHIC_CAMERA ? 0.5 : 3)
     const END_X_FADE = 0
     const LENGTH = START_X - END_X_ish
     const source = new THREE.Vector3(START_X, 4, 0)
-    const PARTICLE_COUNT = 100
+    const PARTICLE_COUNT = CONSTANTS.USE_ORTHOGRAPHIC_CAMERA ? 300 : 100
     const RADIUS = 4
 
     const geometry = new THREE.BufferGeometry()
@@ -86,7 +91,12 @@ function create_wind_particles(scene: THREE.Scene)
     geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3))
     geometry.setAttribute("velocity", new THREE.BufferAttribute(velocities, 3))
 
-    const material = new THREE.PointsMaterial({ color: 0xaaaaaa, size: 0.1, transparent: true, opacity: 1 })
+    const material = new THREE.PointsMaterial({
+        color: 0xaaaaaa,
+        size: CONSTANTS.USE_ORTHOGRAPHIC_CAMERA ? 3.5 : 0.1,
+        transparent: true,
+        opacity: 1,
+    })
     const points = new THREE.Points(geometry, material)
     points.position.set(0, 0, -4)
     scene.add(points)

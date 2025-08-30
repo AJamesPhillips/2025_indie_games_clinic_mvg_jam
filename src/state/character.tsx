@@ -11,6 +11,7 @@ import pub_sub from "./pub_sub"
 
 const { CHARACTER_INITIAL_STATE, HOUSE_LENGTH } = CONSTANTS
 
+export type ICharacterStatePublic = typeof _CharacterState.prototype
 class _CharacterState
 {
     private static _singleton: _CharacterState | null = null
@@ -43,6 +44,12 @@ class _CharacterState
             // this._history.push(this.current_state)
             // if (this._history.length > 100) this._history.shift()
 
+            // update habitual maturity
+            if (this._active_working)
+            {
+                this.habitual_maturity = clamp(this.habitual_maturity + (step_size_seconds * CONSTANTS.CHARACTER_LEARNING_RESILIENCE), 0, 1)
+            }
+
             // update energy level
             const energy_level_change = (
                 piece_wise_decay(this.energy_level)
@@ -74,6 +81,8 @@ class _CharacterState
             {
                 this._exhausted = false
             }
+
+            this._pub_sub.pub("character_state", this)
         })
 
         const unsub_character_work = this._pub_sub.sub("character_work", task =>
@@ -126,6 +135,7 @@ class _CharacterState
 
     get position_x() { return this._position_x }
     get energy_level() { return this._energy_level }
+    get habitual_maturity() { return this._habitual_maturity }
     get depresxiety() { return 1 - this._habitual_maturity }
     get active_working() { return this._active_working }
 
@@ -183,6 +193,14 @@ export function CharacterState()
         update_render({})
     }), [])
 
+
+    useEffect(() => pub_sub.sub("simulation_step", () =>
+    {
+        const slow = state.current.energy_level <= CONSTANTS.CHARACTER_LOW_ENERGY_WARNING_THRESHOLD
+        pub_sub.pub("audio", { playback_rate: slow ? 0.8 : 1.0 })
+    }), [])
+
+
     return <div style={{ position: "absolute", bottom: 30, left: 0, color: "white", padding: 10, textAlign: "left" }}>
         {`Position: ${state.current.position_x.toFixed(2)} | movement_speed: ${state.current.movement_speed.toFixed(2)}`}
         Character Data: <button onClick={() =>
@@ -194,6 +212,8 @@ export function CharacterState()
             //     habitual: habitual_ref.current,
             // }, null, 2))
         }}>Copy to Clipboard</button>
+        <br/>
+        {`habitual_maturity: ${state.current.habitual_maturity.toFixed(4)}`}
         <br/>
         {`Energy level: ${state.current.energy_level.toFixed(4)} | Exhausted: ${state.current.exhausted}`}
         <br/>

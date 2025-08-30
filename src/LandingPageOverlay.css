@@ -17,6 +17,11 @@
     transition: opacity 0.5s ease-out;
 }
 
+.help
+{
+    background-color: rgba(0, 0, 0, 0.9);
+}
+
 .landing-page-overlay.visible, .help.visible
 {
     opacity: 1;

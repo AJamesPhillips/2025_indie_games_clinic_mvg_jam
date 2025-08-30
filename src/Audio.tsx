@@ -31,7 +31,7 @@ export const Audio = () =>
         const unsub_audio = pub_sub.sub("audio", data =>
         {
             if (data.play === false) audio.pause()
-            else audio.play()
+            else if (data.play) audio.play()
 
             // play_from will default to leaving track currentTime as it is
             // unless play_from is specified
@@ -88,7 +88,8 @@ export const Audio = () =>
         else if (state === "playing")
         {
             // Resume / start audio when starting game
-            audio.play()
+            if (audio.currentTime === 0) audio.currentTime = 2
+            audio_fade_in(audio, 2)
         }
     }), [])
 

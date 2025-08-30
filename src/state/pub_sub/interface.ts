@@ -1,8 +1,11 @@
-import { WORK_TYPE } from "../interface"
+import type { GAME_MENU_STATE } from "../../LandingPageOverlay"
+import type { ICharacterStatePublic } from "../character"
+import type { WORK_TYPE } from "../interface"
+
 
 export interface PublishableEvents
 {
-    game_menu: "landing_page" | "playing" | "game_finished"
+    game_menu: GAME_MENU_STATE
 
     animation_tick:
     {
@@ -34,4 +37,5 @@ export interface PublishableEvents
     }
 
     tilt_world: number
+    character_state: ICharacterStatePublic
 }

@@ -54,10 +54,42 @@ export const VisCharacter = ({ scene }: { scene: THREE.Scene | undefined }) =>
         head.position.y = leg_height + body_height + head_height / 2
         character.current.add(head)
 
+        // +++ energy bar UI +++
+        // Create energy bar as a plane
+        const energy_bar_geometry = new THREE.PlaneGeometry(1, 0.1)
+        const energy_bar_material = new THREE.MeshBasicMaterial({ color: 0xAF802C })
+        const energy_bar = new THREE.Mesh(energy_bar_geometry, energy_bar_material)
+
+        energy_bar.position.y = 0.011
+        energy_bar.position.z = 1
+        energy_bar.rotation.x = -Math.PI / 4
+        character.current.add(energy_bar)
+
+        // energy background
+        const energy_bg_geometry = new THREE.PlaneGeometry(1, 0.1)
+        const energy_bg_material = new THREE.MeshBasicMaterial({ color: 0xffffff })
+        const energy_bg = new THREE.Mesh(energy_bg_geometry, energy_bg_material)
+
+        energy_bg.position.y = 0.01
+        energy_bg.position.z = 1
+        energy_bg.rotation.x = -Math.PI / 4
+        character.current.add(energy_bg)
+
+        // Function to update energy bar
+        const update_energy = (energy_percent: number) => {
+            energy_bar.scale.x = energy_percent
+            energy_bar.position.x = (1 - energy_percent) * -0.5 // Keep left-aligned
+        }
 
         const unsub_character_position = pub_sub.sub("character_moved_to", state =>
         {
             target_position_x.current.new_target(state.x)
+        })
+
+
+        const unsub_energy_bar = pub_sub.sub("character_state", state =>
+        {
+            update_energy(state.energy_level)
         })
 
 
@@ -72,6 +104,7 @@ export const VisCharacter = ({ scene }: { scene: THREE.Scene | undefined }) =>
         {
             scene.remove(character.current)
             unsub_character_position()
+            unsub_energy_bar()
             unsub_animation_tick()
             target_position_x.current.dispose()
         }
