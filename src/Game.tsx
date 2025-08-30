@@ -95,6 +95,9 @@ export const Game = () =>
 
 
         const clock = new THREE.Clock()
+        let simulation_accumulator = 0
+        const SIMULATION_STEP = 1 / 20 // Hz of simulation
+
         // Animation loop
         const animate = () =>
         {
@@ -105,6 +108,14 @@ export const Game = () =>
             const delta_seconds = clock.getDelta() // Must be called before getElapsedTime()
             const elapsed_seconds = clock.getElapsedTime()
             pub_sub.pub("animation_tick", { delta_seconds, elapsed_seconds })
+
+            // --- Fixed timestep simulation ---
+            simulation_accumulator += delta_seconds
+            while (simulation_accumulator >= SIMULATION_STEP)
+            {
+                pub_sub.pub("simulation_step", { step: SIMULATION_STEP })
+                simulation_accumulator -= SIMULATION_STEP
+            }
 
             // Rotate camera about its own axis of view direction
             // camera.up.applyAxisAngle(camera_rotation_axis, 0.005)

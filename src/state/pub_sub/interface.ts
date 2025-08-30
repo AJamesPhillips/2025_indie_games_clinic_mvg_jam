@@ -10,6 +10,8 @@ export interface PublishableEvents
         elapsed_seconds: number
     }
 
+    simulation_step: { step: number } // step in seconds
+
     audio:
     {
         play?: boolean
@@ -31,8 +33,5 @@ export interface PublishableEvents
     }
     "emotional_state:habitual": HabitualPattern
 
-    character_position:
-    {
-        x: number
-    }
+    character_position: { x: number }
 }
