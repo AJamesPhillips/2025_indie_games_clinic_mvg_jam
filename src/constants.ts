@@ -1,4 +1,3 @@
-import type { HabitPatternLayer } from "./state/interface"
 
 const HOUSE_LENGTH = 20
 const DOOR_SIZE = { x: 1, y: 2, z: 0.2 }
@@ -35,42 +34,10 @@ const CHAIR_POSITION = { x: -HOUSE_LENGTH/2 + 3, y: 0, z: 2 }
 const CHARACTER_INITIAL_POSITION = { ...CHAIR_POSITION }
 const CHARACTER_ENERGY_GAIN = 0.01
 const CHARACTER_INITIAL_STATE = {
-    energy_level: 0.1,
     position: { x: CHARACTER_INITIAL_POSITION.x },
-    habit_pattern_layers: [
-        {
-            depresxiety: 0.8,
-            equanimity: 0.05,
-            igitation: 0.15,
-        },
-        {
-            depresxiety: 0.7,
-            equanimity: 0.1,
-            igitation: 0.15,
-        },
-        {
-            depresxiety: 0.6,
-            equanimity: 0.15,
-            igitation: 0.2,
-        },
-        {
-            depresxiety: 0.3,
-            equanimity: 0.2,
-            igitation: 0.5,
-        },
-        {
-            depresxiety: 0.35,
-            equanimity: 0.35,
-            igitation: 0.3,
-        },
-        {
-            depresxiety: 0.1,
-            equanimity: 0.8,
-            igitation: 0.1,
-        },
-    ] as HabitPatternLayer[],
-    current_emotional_state: 0,
-    progress: 0,
+    energy_level: 0.1,
+    // 0 to 1, where 0 has maximum depresxiety and no equanimity
+    habitual_maturity: 0.05,
 }
 
 const SINK_SIZE = { x: 1.5, y: 1, z: 0.8 }
@@ -97,7 +64,6 @@ export default {
     CHARACTER_ENERGY_GAIN,
     CHARACTER_INITIAL_STATE,
     CHARACTER_DEPRESXIETY_EFFECT_ON_ENERGY_LEVEL: -0.1,
-    CHARACTER_IGITATION_EFFECT_ON_ENERGY_LEVEL: -0.1,
 
     CHARACTER_INITIAL_POSITION,
     CHAIR_POSITION,

@@ -52,17 +52,17 @@ export const LandingPageOverlay = () =>
                 class={`help ${show_help ? "visible" : "hidden"}`}
                 onClick={() => set_show_help(false)}
             >
-                <p>To rouse your character press <span className="key">↑</span></p>
-                <p>To calm your character press <span className="key">↓</span></p>
+                {/* <p>To rouse your character press <span className="key">↑</span></p>
+                <p>To calm your character press <span className="key">↓</span></p> */}
                 <p>Move your character in the house using <span className="key">←</span><span className="key">→</span></p>
                 {/* <p>Interact<span className="key">Enter</span></p> */}
                 <p>Return to main menu<span className="key">Esc</span></p>
 
                 <p>
-                    For a much deeper and brutally grim simulation of
-                    depression please see <a href="http://www.depressionquest.com">
-                    depressionquest.com</a> who have done a fantastic job at an
-                    interactive narrative.
+                    For a deep and brutally grim simulation of depression please
+                    see <a href="http://www.depressionquest.com">
+                    depressionquest.com</a> who have done a fantastic job at a
+                    gut wrenchingly depressing interactive narrative.
                 </p>
             </div>
         </div>

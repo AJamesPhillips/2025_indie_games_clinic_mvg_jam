@@ -9,18 +9,4 @@ export interface ICharacterState
     received_love: boolean
 }
 
-export interface HabitualPattern
-{
-    depresxiety: { current: number, target: number }
-    equanimity: { current: number, target: number }
-    igitation: { current: number, target: number }
-}
-
-export interface HabitPatternLayer
-{
-    depresxiety: number
-    equanimity: number
-    igitation: number
-}
-
 export type WORK_TYPE = false | "laundry" | "dishes" | "rubbish"

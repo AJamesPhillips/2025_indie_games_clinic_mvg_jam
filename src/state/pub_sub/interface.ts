@@ -1,4 +1,4 @@
-import { HabitPatternLayer, HabitualPattern, WORK_TYPE } from "../interface"
+import { WORK_TYPE } from "../interface"
 
 export interface PublishableEvents
 {
@@ -24,14 +24,6 @@ export interface PublishableEvents
     // "audio:beat": true
 
     key_down: string
-
-    emotional_state:
-    {
-        habit_pattern_layers: HabitPatternLayer[]
-        transient_emotion: number
-        movement_speed: number
-    }
-    "emotional_state:habitual": HabitualPattern
 
     character_position: { x: number }
 

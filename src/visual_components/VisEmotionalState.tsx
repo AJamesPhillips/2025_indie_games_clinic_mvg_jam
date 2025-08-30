@@ -1,23 +1,20 @@
-import { useEffect, useRef } from "preact/hooks"
+import { useEffect } from "preact/hooks"
 import * as THREE from "three"
 
 import CONSTANTS from "../constants"
-import { get_default_habitual_patten } from "../state/character"
 import pub_sub from "../state/pub_sub"
 
-const { HOUSE_LENGTH, CHARACTER_INITIAL_STATE } = CONSTANTS
+const { HOUSE_LENGTH } = CONSTANTS
 
 export const VisEmotionalState = ({ scene }: { scene: THREE.Scene | undefined }) =>
 {
-    const habitual_ref = useRef(get_default_habitual_patten(CHARACTER_INITIAL_STATE))
-
     useEffect(() =>
     {
         if (!scene) return
 
         // Render roots of depresxiety
         // For now just use a box and the thicker it is the worse the state
-        const depresxiety_geometry = new THREE.BoxGeometry(HOUSE_LENGTH, habitual_ref.current.depresxiety.current, habitual_ref.current.depresxiety.current)
+        const depresxiety_geometry = new THREE.BoxGeometry(HOUSE_LENGTH, 1, 1) //habitual_ref.current.depresxiety.current, habitual_ref.current.depresxiety.current)
         const depresxiety_material = new THREE.MeshBasicMaterial({ color: 0x393222 })
         const depresxiety_mesh = new THREE.Mesh(depresxiety_geometry, depresxiety_material)
         depresxiety_mesh.position.set(-1, -1, 6)
@@ -28,32 +25,24 @@ export const VisEmotionalState = ({ scene }: { scene: THREE.Scene | undefined })
         const wind = create_wind_particles(scene)
 
 
-        const unsub_emotional_state_habitual = pub_sub.sub("emotional_state:habitual", state =>
-        {
-            habitual_ref.current = state
-        })
-
-
         const unsub_animation_tick = pub_sub.sub("animation_tick", _ =>
         {
-            const { depresxiety, igitation } = habitual_ref.current
-
             // Update depresxiety mesh
-            depresxiety_mesh.scale.x = Math.max(depresxiety.current, 0.1)
-            depresxiety_mesh.scale.y = Math.max(depresxiety.current, 0.1)
-            depresxiety_mesh.scale.z = Math.max(depresxiety.current, 0.1)
+            // depresxiety_mesh.scale.x = Math.max(depresxiety.current, 0.1)
+            // depresxiety_mesh.scale.y = Math.max(depresxiety.current, 0.1)
+            // depresxiety_mesh.scale.z = Math.max(depresxiety.current, 0.1)
             depresxiety_mesh.position.y = depresxiety_mesh.scale.y / 2 - 1
             depresxiety_mesh.position.z = depresxiety_mesh.scale.z / 2 + 6
 
 
-            // Update igitation mesh
-            wind.update(igitation.current)
+            // // Update igitation mesh
+            // wind.update(igitation.current)
         })
 
         // Cleanup on unmount
         return () =>
         {
-            unsub_emotional_state_habitual()
+            // unsub_emotional_state_habitual()
             unsub_animation_tick()
 
             scene.remove(depresxiety_mesh)

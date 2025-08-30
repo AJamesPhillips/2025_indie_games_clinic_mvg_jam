@@ -1,25 +1,16 @@
-import { useEffect, useRef } from "preact/hooks"
+import { useEffect } from "preact/hooks"
 import * as THREE from "three"
 
 import CONSTANTS from "../constants"
-import { get_default_habitual_patten } from "../state/character"
-import pub_sub from "../state/pub_sub"
 
 
-const { FIREPLACE_POSITION, CHARACTER_INITIAL_STATE } = CONSTANTS
+const { FIREPLACE_POSITION } = CONSTANTS
 
 export const FirePlace = ({ scene }: { scene: THREE.Scene | undefined }) =>
 {
-    const habitual_ref = useRef(get_default_habitual_patten(CHARACTER_INITIAL_STATE))
-
     useEffect(() =>
     {
         if (!scene) return
-
-        const emotional_state = {
-            current: CHARACTER_INITIAL_STATE.current_emotional_state,
-            target: CHARACTER_INITIAL_STATE.current_emotional_state,
-        }
 
         // Fire place
         // Render emotional state
@@ -39,52 +30,52 @@ export const FirePlace = ({ scene }: { scene: THREE.Scene | undefined }) =>
         scene.add(fireplace_mesh)
 
 
-        const unsub_emotional_state = pub_sub.sub("emotional_state", state =>
-        {
-            emotional_state.target = state.transient_emotion
-        })
+        // const unsub_emotional_state = pub_sub.sub("emotional_state", state =>
+        // {
+        //     emotional_state.target = state.transient_emotion
+        // })
 
-        const unsub_emotional_state_habitual = pub_sub.sub("emotional_state:habitual", state =>
-        {
-            habitual_ref.current = state
-        })
+        // const unsub_emotional_state_habitual = pub_sub.sub("emotional_state:habitual", state =>
+        // {
+        //     habitual_ref.current = state
+        // })
 
-        // Smoothly move current to target
-        const SMOOTHING = 0.1
-        const unsub_animation_tick = pub_sub.sub("animation_tick", _ =>
-        {
-            const { depresxiety, igitation } = habitual_ref.current
+        // // Smoothly move current to target
+        // const SMOOTHING = 0.1
+        // const unsub_animation_tick = pub_sub.sub("animation_tick", _ =>
+        // {
+        //     const { depresxiety, igitation } = habitual_ref.current
 
-            emotional_state.current += (emotional_state.target - emotional_state.current) * SMOOTHING
+        //     emotional_state.current += (emotional_state.target - emotional_state.current) * SMOOTHING
 
-            // Update emotional state mesh colour
-            if (emotional_state.current <= depresxiety.current)
-            {
-                // Fire is out or embers
-                fireplace_mesh.material.color.set(0x222222)
-            }
-            else if (emotional_state.current >= (1 - igitation.current))
-            {
-                // Fire is out of control
-                fireplace_mesh.material.color.set(0xff4444)
-            }
-            else
-            {
-                // Nice steady burn
-                fireplace_mesh.material.color.set(0xaa6622)
-            }
-        })
+        //     // Update emotional state mesh colour
+        //     if (emotional_state.current <= depresxiety.current)
+        //     {
+        //         // Fire is out or embers
+        //         fireplace_mesh.material.color.set(0x222222)
+        //     }
+        //     else if (emotional_state.current >= (1 - igitation.current))
+        //     {
+        //         // Fire is out of control
+        //         fireplace_mesh.material.color.set(0xff4444)
+        //     }
+        //     else
+        //     {
+        //         // Nice steady burn
+        //         fireplace_mesh.material.color.set(0xaa6622)
+        //     }
+        // })
 
         // Cleanup on unmount
         return () =>
         {
-            unsub_emotional_state()
-            unsub_emotional_state_habitual()
-            unsub_animation_tick()
+            // unsub_emotional_state()
+            // unsub_emotional_state_habitual()
+            // unsub_animation_tick()
 
-            scene.remove(fireplace_mesh)
-            fireplace_geometry.dispose()
-            fireplace_material.dispose()
+            // scene.remove(fireplace_mesh)
+            // fireplace_geometry.dispose()
+            // fireplace_material.dispose()
         }
     }, [scene])
 
