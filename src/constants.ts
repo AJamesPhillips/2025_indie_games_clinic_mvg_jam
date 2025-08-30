@@ -57,6 +57,14 @@ export default {
     CHARACTER_WIDTH: 0.7,
     CHARACTER_HEAD_TO_HEIGHT_RATIO: 0.15,
     CHARACTER_BODY_TO_HEIGHT_RATIO: 0.35,
+    CHARACTER_BASE_SPEED: 0.02,
+    CHARACTER_VARIABLE_SPEED: 0.08,
+    CHARACTER_WORK_ENERGY_COST: 0.09, // per second energy cost of working
+    CHARACTER_MOVEMENT_ENERGY_COST: 0.09, // per second energy cost of moving
+    CHARACTER_TASK_PROXIMITY_THRESHOLD: 1.0, // how close they have to be to a task to do it
+    // Below this, the further they are from the chair, the more the world seems to be against them
+    CHARACTER_LOW_ENERGY_THRESHOLD: 0.1,
+    CHARACTER_EXHAUSTION_PENTALTY: -0.1,
 
     COLOUR_WALL: 0x999999,
     COLOUR_CHARACTER_BODY: 0x555577,

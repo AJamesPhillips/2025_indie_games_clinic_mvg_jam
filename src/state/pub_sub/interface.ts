@@ -10,7 +10,7 @@ export interface PublishableEvents
         elapsed_seconds: number
     }
 
-    simulation_step: { step: number } // step in seconds
+    simulation_step: { step_size_seconds: number }
 
     audio:
     {
@@ -25,11 +25,11 @@ export interface PublishableEvents
 
     key_down: string
 
-    character_position: { x: number }
+    character_moved_to: { x: number }
 
     character_work:
     {
-        task: WORK_TYPE
-        success: boolean
+        work_type: WORK_TYPE
+        success: number
     }
 }

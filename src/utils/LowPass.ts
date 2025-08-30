@@ -11,7 +11,7 @@ export class LowPass
      *
      * @param initial_value
      * @param smoothing normally refered to as alpha, and normally between 0 and 1. Default 0.1
-     * @param delta
+     * @param delta the threshold below which we snap to the target value. Default 0.0001
      */
     constructor(initial_value: number, smoothing: number = 0.1, delta: number = 1e-4)
     {
@@ -31,9 +31,19 @@ export class LowPass
         })
     }
 
-    public value(): number
+    public new_target(value: number)
+    {
+        this._target_value = value
+    }
+
+    public get value(): number
     {
         return this._current_value
+    }
+
+    public get target(): number
+    {
+        return this._target_value
     }
 
     public dispose(): void

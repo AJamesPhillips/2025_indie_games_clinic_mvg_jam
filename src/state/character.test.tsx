@@ -8,37 +8,176 @@ import { expect } from "chai"
 import { describe, it } from "mocha"
 
 import { __testing_CharacterState as _CharacterState } from "./character"
+import { factory_pub_sub } from "./pub_sub"
 
 
 describe("Character State", () =>
 {
-    it("should initialise", () =>
-    {
-        const character_state = new _CharacterState()
+    const base_character = new _CharacterState()
 
-        expect(character_state.position_x).equals(0)
-        expect(character_state.current_emotional_state).equals(0.1)
+    const maturer_character = new _CharacterState({
+        position: { x: 0 },
+        energy_level: 0.5,
+        habitual_maturity: 0.5,
     })
 
-    // it("should be able to simulate a step", () =>
-    // {
-    //     const character_state = new _CharacterState()
+    it("should initialise", () =>
+    {
+        expect(base_character.position_x).equals(-7)
+        expect(base_character.energy_level).equals(0.1)
+    })
 
-    //     expect(character_state.energy_level).equals(CONSTANTS.CHARACTER_INITIAL_STATE.energy_level)
-    //     character_state.step()
-    //     expect(character_state.energy_level).equals(0.103)
-    // })
+    it("habitual_maturity should effect the depresxiety values", () =>
+    {
+        expect(base_character.depresxiety).equals(0.95)
+        expect(maturer_character.depresxiety).equals(0.5)
+    })
 
-    // it("should be able to simulate a step with work", () =>
-    // {
-    //     const character_state = new _CharacterState()
+    it("habitual_maturity should effect the character movement speed", () =>
+    {
+        expect(base_character.movement_speed).approximately(0.024, 0.0001)
+        expect(maturer_character.movement_speed).approximately(0.06, 0.0001)
+    })
 
-    //     expect(character_state.energy_level).equals(CONSTANTS.CHARACTER_INITIAL_STATE.energy_level)
-    //     expect(character_state.active_working).equals(false)
-    //     character_state.start_working("laundry")
-    //     expect(character_state.active_working).equals("laundry")
-    //     expect(character_state.energy_level).equals(CONSTANTS.CHARACTER_INITIAL_STATE.energy_level, "energy level should not change on starting work")
-    //     character_state.step()
-    //     expect(character_state.energy_level).approximately(0.0379, 0.0001)
-    // })
+    describe("effect energy_level", () =>
+    {
+        let custom_pub_sub = factory_pub_sub()
+        beforeEach(() =>
+        {
+            custom_pub_sub = factory_pub_sub()
+        })
+
+        it("should have a base energy addition", () =>
+        {
+            const enlightened_character = new _CharacterState({
+                position: { x: 0 },
+                energy_level: 0.5,
+                habitual_maturity: 1.0,
+            }, custom_pub_sub)
+
+            custom_pub_sub.pub("simulation_step", { step_size_seconds: 0.05 })
+            expect(enlightened_character.energy_level).equals(0.506)
+
+            // let i = 0
+            // while(i < 20)
+            // {
+            //     custom_pub_sub.pub("simulation_step", { step_size_seconds: 0.05 })
+            //     i++
+            // }
+            // expect(enlightened_character.energy_level).approximately(0.626, 0.0001)
+        })
+
+
+        it("should have a depresxiety reductions", () =>
+        {
+            const base_character = new _CharacterState({
+                position: { x: 0 },
+                energy_level: 0.5,
+                habitual_maturity: 0.1,
+            }, custom_pub_sub)
+
+            custom_pub_sub.pub("simulation_step", { step_size_seconds: 0.05 })
+            expect(base_character.energy_level).equals(0.49025)
+        })
+
+
+        it("movement should decrease energy_level", () =>
+        {
+            const enlightened_character = new _CharacterState({
+                position: { x: 0 },
+                energy_level: 1.0,
+                habitual_maturity: 1.0,
+            }, custom_pub_sub)
+
+            custom_pub_sub.pub("key_down", "ArrowRight")
+            custom_pub_sub.pub("simulation_step", { step_size_seconds: 0.05 })
+            expect(enlightened_character.energy_level).equals(0.99955)
+        })
+
+
+        it("work should decrease energy_level", () =>
+        {
+            const enlightened_character = new _CharacterState({
+                position: { x: 0 },
+                energy_level: 1.0,
+                habitual_maturity: 1.0,
+            }, custom_pub_sub)
+
+            custom_pub_sub.pub("character_work", { work_type: "laundry", success: 0 })
+            custom_pub_sub.pub("simulation_step", { step_size_seconds: 0.05 })
+            expect(enlightened_character.energy_level).equals(0.9955)
+
+            // let i = 0
+            // while(i < 1005)
+            // {
+            //     custom_pub_sub.pub("simulation_step", { step_size_seconds: 0.05 })
+            //     i++
+            // }
+            // expect(enlightened_character.energy_level).approximately(0.937, 0.0001)
+        })
+
+
+        it("once can not move, must return to chair", () =>
+        {
+            const enlightened_character = new _CharacterState({
+                position: { x: 0 },
+                energy_level: 0.05,
+                habitual_maturity: 0.05,
+            }, custom_pub_sub)
+
+            expect(enlightened_character.exhausted).equals(true)
+            custom_pub_sub.pub("character_work", { work_type: "laundry", success: 0 })
+            // Used a large step size to simulation a "lot" of work
+            custom_pub_sub.pub("simulation_step", { step_size_seconds: 1 })
+            expect(enlightened_character.energy_level).equals(0)
+            expect(enlightened_character.exhausted).equals(false)
+        })
+    })
+
+
+    describe("effect equanimity", () =>
+    {
+        it("doing work should slowly increase equanimity permanently", () =>
+        {
+            // const enlightened_character = new _CharacterState({
+            //     position: { x: 0 },
+            //     energy_level: 1.0,
+            //     habitual_maturity: 1.0,
+            // }, custom_pub_sub)
+
+            // custom_pub_sub.pub("character_work", { work_type: "laundry", success: 0 })
+            // custom_pub_sub.pub("simulation_step", { step_size_seconds: 0.05 })
+            // expect(enlightened_character.energy_level).equals(0.9955)
+
+            // // let i = 0
+            // // while(i < 1005)
+            // // {
+            // //     custom_pub_sub.pub("simulation_step", { step_size_seconds: 0.05 })
+            // //     i++
+            // // }
+            // // expect(enlightened_character.energy_level).approximately(0.937, 0.0001)
+        })
+
+
+        it("success at work should increase tolerance a.k.a. equanimity (temporarily) and (if not careful) slightly decrease equanimity long term", () =>
+        {
+            // const enlightened_character = new _CharacterState({
+            //     position: { x: 0 },
+            //     energy_level: 1.0,
+            //     habitual_maturity: 1.0,
+            // }, custom_pub_sub)
+
+            // custom_pub_sub.pub("character_work", { work_type: "laundry", success: 0 })
+            // custom_pub_sub.pub("simulation_step", { step_size_seconds: 0.05 })
+            // expect(enlightened_character.energy_level).equals(0.9955)
+
+            // // let i = 0
+            // // while(i < 1005)
+            // // {
+            // //     custom_pub_sub.pub("simulation_step", { step_size_seconds: 0.05 })
+            // //     i++
+            // // }
+            // // expect(enlightened_character.energy_level).approximately(0.937, 0.0001)
+        })
+    })
 })

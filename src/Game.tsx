@@ -10,7 +10,6 @@ import { Lighting } from "./Lighting"
 import { CharacterState } from "./state/character"
 import pub_sub from "./state/pub_sub"
 import { Chair } from "./visual_components/Chair"
-import { Character } from "./visual_components/Character"
 import { Door } from "./visual_components/Door"
 import { FirePlace } from "./visual_components/FirePlace"
 import { House } from "./visual_components/House"
@@ -18,6 +17,7 @@ import { Kitchen } from "./visual_components/Kitchen"
 import { Laundry } from "./visual_components/Laundry"
 import { RubbishBin } from "./visual_components/RubbishBin"
 import { Sneakers } from "./visual_components/Sneakers"
+import { VisCharacter } from "./visual_components/VisCharacter"
 import { VisClock } from "./visual_components/VisClock"
 import { VisEmotionalState } from "./visual_components/VisEmotionalState"
 import { WindowAndBlind } from "./visual_components/WindowAndBlind"
@@ -115,7 +115,7 @@ export const Game = () =>
             {
                 // Ensure that the `animation_tick` event has been fully processed
                 // before publishing any `simulation_step` events
-                setTimeout(() => pub_sub.pub("simulation_step", { step: SIMULATION_STEP }), 0)
+                setTimeout(() => pub_sub.pub("simulation_step", { step_size_seconds: SIMULATION_STEP }), 0)
                 simulation_accumulator -= SIMULATION_STEP
             }
 
@@ -160,10 +160,15 @@ export const Game = () =>
         <LandingPageOverlay />
 
         <ControlsManager />
+        <CharacterState />
+
         <Audio />
+
         <Lighting scene={scene} />
         <House scene={scene} />
-        <Character scene={scene} />
+
+        <VisCharacter scene={scene} />
+        <VisEmotionalState scene={scene} />
         <Chair scene={scene} />
         <FirePlace scene={scene} />
         <VisClock scene={scene} />
@@ -174,7 +179,6 @@ export const Game = () =>
         <Sneakers scene={scene} />
         <Door scene={scene} />
         <WindowAndBlind scene={scene} />
-        <VisEmotionalState scene={scene} />
-        <CharacterState />
+
     </>
 }

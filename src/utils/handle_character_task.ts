@@ -9,8 +9,8 @@ interface CandidateTask
 {
     elapsed_seconds: number
     proximity: number
-    task: WORK_TYPE
-    success: boolean
+    work_type: WORK_TYPE
+    success: number
 }
 const tasks_to_publish: { [elapsed_seconds: string]:  CandidateTask } = {}
 function submit_canditate_task_for_publishing(candidate_task: CandidateTask)
@@ -26,6 +26,8 @@ function publish_tasks()
 {
     Object.entries(tasks_to_publish).forEach(([key, task]) =>
     {
+        // At the moment, only one of these will be used by the
+        // _CharacterState class
         pub_sub.pub("character_work", task)
         // Clear the task
         delete tasks_to_publish[key]
@@ -33,11 +35,11 @@ function publish_tasks()
 }
 
 
-export function handle_character_task(x_location: number, task: WORK_TYPE, set_item_count: StateUpdater<number>, max_value: number)
+export function handle_character_task(x_location: number, work_type: WORK_TYPE, set_item_count: StateUpdater<number>, max_value: number)
 {
     const character_position = { ...CONSTANTS.CHARACTER_INITIAL_POSITION }
 
-    const unsub_character_position = pub_sub.sub("character_position", position =>
+    const unsub_character_position = pub_sub.sub("character_moved_to", position =>
     {
         character_position.x = position.x
     })
@@ -49,26 +51,26 @@ export function handle_character_task(x_location: number, task: WORK_TYPE, set_i
     const unsub_animation_tick = pub_sub.sub("animation_tick", ({ elapsed_seconds }) =>
     {
         const proximity = Math.abs(x_location - character_position.x)
-        if (proximity < 1)
+        if (proximity < CONSTANTS.CHARACTER_TASK_PROXIMITY_THRESHOLD)
         {
             set_item_count(item_count =>
             {
-                let success = false
+                let success = 0
                 if (last_removed_at < Date.now() - time_to_remove_1 && item_count > 0)
                 {
                     last_removed_at = Date.now()
                     --item_count
-                    success = true
+                    success = 1
                 }
 
-                submit_canditate_task_for_publishing({ elapsed_seconds, proximity, task, success })
+                submit_canditate_task_for_publishing({ elapsed_seconds, proximity, work_type, success })
                 return item_count
             })
 
             return
         }
 
-        submit_canditate_task_for_publishing({ elapsed_seconds, proximity, task: false, success: false })
+        submit_canditate_task_for_publishing({ elapsed_seconds, proximity, work_type: false, success: 0 })
 
         if (last_generated_at < Date.now() - time_to_generate_1)
         {
