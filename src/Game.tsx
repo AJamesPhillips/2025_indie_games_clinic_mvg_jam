@@ -119,12 +119,17 @@ export const Game = () =>
                 simulation_accumulator -= SIMULATION_STEP
             }
 
-            // Rotate camera about its own axis of view direction
-            // camera.up.applyAxisAngle(camera_rotation_axis, 0.005)
-
             renderer.render(scene, camera)
         }
         animate()
+
+
+        pub_sub.sub("tilt_world", (angle: number) =>
+        {
+            // Update the camera's up vector based on the new angle
+            camera.up.x = Math.sin(angle)
+            camera.up.y = Math.cos(angle)
+        })
 
 
         // Handle window resize

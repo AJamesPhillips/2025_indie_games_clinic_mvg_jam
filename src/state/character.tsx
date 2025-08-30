@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "preact/hooks"
 import CONSTANTS from "../constants"
 import { clamp } from "../utils/clamp"
 import { exponential } from "../utils/exponential"
+import { LowPass } from "../utils/LowPass"
 import { piece_wise_decay } from "../utils/piece_wise_decay"
 import { ICharacterState, WORK_TYPE } from "./interface"
 import pub_sub from "./pub_sub"
@@ -142,6 +143,25 @@ class _CharacterState
         this._pub_sub.pub("character_moved_to", { x: new_x })
     }
 
+    // The angle (in radians) to tilt the world to reflect how hard life is
+    private _tile_angle = new LowPass(0, 0.05)
+    public get life_is_so_hard()
+    {
+        let angle = 0 // normal upright camera angle
+
+        if (this.energy_level <= CONSTANTS.CHARACTER_LOW_ENERGY_WARNING_THRESHOLD)
+        {
+            const range = CONSTANTS.CHARACTER_LOW_ENERGY_WARNING_THRESHOLD - CONSTANTS.CHARACTER_EXHAUSTION_PENTALTY
+            const diff = (CONSTANTS.CHARACTER_LOW_ENERGY_WARNING_THRESHOLD - this.energy_level)
+            const ratio = diff / range
+
+            angle += (Math.PI / 2 * ratio * 0.4)
+        }
+
+        this._tile_angle.new_target(angle)
+        return this._tile_angle.value
+    }
+
     public dispose()
     {
         this._unsub()
@@ -156,7 +176,12 @@ export function CharacterState()
     const state = useRef(_CharacterState.singleton())
     const [_, update_render] = useState({})
 
-    useEffect(() => pub_sub.sub("animation_tick", () => update_render({})), [])
+    useEffect(() => pub_sub.sub("animation_tick", () =>
+    {
+        pub_sub.pub("tilt_world", state.current.life_is_so_hard)
+
+        update_render({})
+    }), [])
 
     return <div style={{ position: "absolute", bottom: 30, left: 0, color: "white", padding: 10, textAlign: "left" }}>
         {`Position: ${state.current.position_x.toFixed(2)} | movement_speed: ${state.current.movement_speed.toFixed(2)}`}

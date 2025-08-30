@@ -32,4 +32,6 @@ export interface PublishableEvents
         work_type: WORK_TYPE
         success: number
     }
+
+    tilt_world: number
 }

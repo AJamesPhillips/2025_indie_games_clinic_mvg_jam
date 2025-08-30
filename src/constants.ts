@@ -63,7 +63,7 @@ export default {
     CHARACTER_MOVEMENT_ENERGY_COST: 0.09, // per second energy cost of moving
     CHARACTER_TASK_PROXIMITY_THRESHOLD: 1.0, // how close they have to be to a task to do it
     // Below this, the further they are from the chair, the more the world seems to be against them
-    CHARACTER_LOW_ENERGY_THRESHOLD: 0.1,
+    CHARACTER_LOW_ENERGY_WARNING_THRESHOLD: 0.03,
     CHARACTER_EXHAUSTION_PENTALTY: -0.1,
 
     COLOUR_WALL: 0x999999,
