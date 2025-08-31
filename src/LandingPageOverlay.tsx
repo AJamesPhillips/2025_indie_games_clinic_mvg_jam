@@ -43,7 +43,7 @@ export const LandingPageOverlay = () =>
 
             <p>
                 When every day life feels impossible, overwhelming...<br/>
-                <b>Do you have what it takes to get up and get living?</b>
+                <b>Even the smallest steps can start to open the way ahead.</b>
             </p>
 
             <button onClick={() => pub_sub.pub("game_menu", "playing")}>Click to start</button>
