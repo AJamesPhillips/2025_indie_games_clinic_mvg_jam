@@ -44,6 +44,14 @@ export const Kitchen = ({ scene }: { scene: THREE.Scene | undefined }) =>
         sink_mesh.position.copy(SINK_AND_DISHES_POSITION)
         kitchen.add(sink_mesh)
 
+        // Mat on floor in front of sink
+        const mat_geometry = new THREE.PlaneGeometry(1.2, 1)
+        const mat_material = new THREE.MeshStandardMaterial({ color: 0x444444, side: THREE.DoubleSide })
+        const mat_mesh = new THREE.Mesh(mat_geometry, mat_material)
+        mat_mesh.rotation.x = Math.PI / 2
+        mat_mesh.position.set(SINK_AND_DISHES_POSITION.x - 0.3, 0.01, SINK_AND_DISHES_POSITION.z + 1)
+        kitchen.add(mat_mesh)
+
 
         dishes.current = new Dishes(kitchen)
         dishes.current.update_dishes(dish_count_target)
@@ -87,13 +95,15 @@ class Dishes
         const dish_geometry = new THREE.CylinderGeometry(0.12, 0.12, DISH_THICKNESS, 32)
         const dish_material = new THREE.MeshStandardMaterial({ color: 0xffffff })
 
+        const x_offset = -0.6
         const x_positions = [0.2, 0.42, 0.26, 0.43, 0.31]
         const z_positions = [0.04, 0.12, -0.29, -0.23, 0.34]
         const stack_sizes = [0, 0, 0, 0, 0] // number of dishes in each stack
-        function spawn_dish()
+        function spawn_dish(index: number)
         {
-            const stack_index = Math.floor(Math.random() * 5)
-            const x = x_positions[stack_index]!
+            // First 5 dishes go in their own stacks, then randomise
+            const stack_index = index < 5 ? index : Math.floor(Math.random() * 5)
+            const x = x_positions[stack_index]! + x_offset
             const z = z_positions[stack_index]!
 
             const dish_mesh = new THREE.Mesh(dish_geometry, dish_material)
@@ -110,7 +120,7 @@ class Dishes
 
         for (let i = 0; i < this._MAX_DISHES; ++i)
         {
-            this._dishes.push(spawn_dish())
+            this._dishes.push(spawn_dish(i))
         }
     }
 

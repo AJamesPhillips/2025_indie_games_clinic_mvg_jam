@@ -66,9 +66,13 @@ export default {
     CHARACTER_MOVEMENT_ENERGY_COST: 0.09, // per second energy cost of moving
     CHARACTER_TASK_PROXIMITY_THRESHOLD: 1.0, // how close they have to be to a task to do it
     // Below this, the further they are from the chair, the more the world seems to be against them
-    CHARACTER_LOW_ENERGY_WARNING_THRESHOLD: 0.03,
+    CHARACTER_LOW_ENERGY_WARNING_THRESHOLD: 0.05,
     CHARACTER_EXHAUSTION_PENTALTY: -0.2,
-    CHARACTER_LEARNING_RESILIENCE: 0.005,
+    // Impossible?
+    // CHARACTER_LEARNING_RESILIENCE: 0.005,
+    // CHARACTER_LEARNING_RESILIENCE: 0.01,
+    // Hard
+    CHARACTER_LEARNING_RESILIENCE: 0.015,
 
     COLOUR_WALL: 0x999999,
     COLOUR_CHARACTER_BODY: 0x555577,

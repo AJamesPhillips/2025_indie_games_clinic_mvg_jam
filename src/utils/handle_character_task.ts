@@ -56,6 +56,13 @@ export function handle_character_task(x_location: number, work_type: WORK_TYPE, 
             set_item_count(item_count =>
             {
                 let success = 0
+                // Once we have none left, don't trigger this as work
+                if (item_count === 0)
+                {
+                    submit_canditate_task_for_publishing({ elapsed_seconds, proximity, work_type: false, success })
+                    return item_count
+                }
+
                 if (last_removed_at < Date.now() - time_to_remove_1 && item_count > 0)
                 {
                     last_removed_at = Date.now()
@@ -76,6 +83,9 @@ export function handle_character_task(x_location: number, work_type: WORK_TYPE, 
         {
             set_item_count(item_count =>
             {
+                // Once we have none left, don't generate any more
+                if (item_count === 0) return item_count
+
                 last_generated_at = Date.now()
                 item_count = Math.min(item_count + 1, max_value)
                 return item_count

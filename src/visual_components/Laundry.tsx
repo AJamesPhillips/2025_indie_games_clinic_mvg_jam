@@ -26,10 +26,26 @@ export const Laundry = ({ scene }: { scene: THREE.Scene | undefined }) =>
         laundry_machine_mesh.position.copy(LAUNDRY_AND_MACHINE_POSITION)
         laundry.add(laundry_machine_mesh)
 
-        laundry_items.current = new LaundryItems(laundry)
-        laundry_items.current.update_laundry_items(20) // start with some laundry
+        // puddle on floor in front of machine
+        const puddle_shape = new THREE.Shape()
+        puddle_shape.moveTo(0, 0)
+        puddle_shape.bezierCurveTo(0.3, 0.1, 0.5, 0.2, 0.6, 0.0)
+        puddle_shape.bezierCurveTo(1.7, -0.2, 0.4, -0.4, 0.2, -0.3)
+        puddle_shape.bezierCurveTo(-0.1, -0.4, -0.3, -0.2, -0.4, 0.0)
+        puddle_shape.bezierCurveTo(-0.3, 0.2, -0.1, 0.1, 0, 0)
 
-        const unsub_handle_character_task = handle_character_task(laundry_machine_mesh.position.x, "laundry", set_laundry_count_target, laundry_items.current.MAX_LAUNDRY)
+        const puddle_geometry = new THREE.ShapeGeometry(puddle_shape)
+        const puddle_material = new THREE.MeshStandardMaterial({ color: 0x0000ff, transparent: true, opacity: 0.3, side: THREE.DoubleSide })
+        const puddle_mesh = new THREE.Mesh(puddle_geometry, puddle_material)
+        puddle_mesh.rotation.z = -Math.PI / 2
+        puddle_mesh.rotation.x = Math.PI / 2
+        puddle_mesh.position.set(LAUNDRY_AND_MACHINE_POSITION.x, 0.01, LAUNDRY_AND_MACHINE_POSITION.z + 1.6)
+        laundry.add(puddle_mesh)
+
+
+        laundry_items.current = new LaundryItems(laundry)
+
+        const unsub_handle_character_task = handle_character_task(laundry_machine_mesh.position.x + 0.5, "laundry", set_laundry_count_target, laundry_items.current.MAX_LAUNDRY)
 
         // Cleanup on unmount
         return () =>
