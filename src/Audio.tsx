@@ -96,7 +96,7 @@ export const Audio = () =>
 
     return <>
         <audio ref={audio_ref}>
-            <source src="/The Goslins - Just Sit There.mp3" type="audio/mpeg"/>
+            <source src="./The Goslins - Just Sit There.mp3" type="audio/mpeg"/>
         </audio>
 
         {CONSTANTS.DEVELOPING && <div style={{ position: "absolute", top: 10, right: 10, color: "white", zIndex: 1 }}>
