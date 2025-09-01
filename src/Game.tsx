@@ -82,6 +82,7 @@ export const Game = () =>
         const controls = new OrbitControls(camera, canvas)
         controls.target.copy(camera_look_at)
         controls.update()
+        controls.enabled = CONSTANTS.DEVELOPING
 
         // Create renderer
         const renderer = new THREE.WebGLRenderer({
@@ -100,8 +101,6 @@ export const Game = () =>
         const animate = () =>
         {
             requestAnimationFrame(animate)
-
-            if (CONSTANTS.DEVELOPING) controls.update()
 
             const delta_seconds = clock.getDelta() // Must be called before getElapsedTime()
             const elapsed_seconds = clock.getElapsedTime()

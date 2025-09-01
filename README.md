@@ -1,14 +1,11 @@
 
-# WikiSim template simulation - typescript, preact & three.js
+# Protoype for Indie Game Clinic "MVG Jam" 2025
 
-## Getting Started
-
-    git clone git@github.com:wikisim/template-sim-typescript-preact-three.git your-new-sim-name --recursive
-    cd your-new-sim-name
-    pnpm install
-    pnpm run dev
+https://worldsim.itch.io/scrap-start-to-live
 
 # Licenses
+
+Not sure these are correct.  TODO: check and fix if needed.
 
 The software code in this repository is licensed under the [BSD 3-Clause license](LICENSE-BSD-3-CLAUSE.md).
 The non-software code in this repository like images etc. is licensed under the [CC BY 4.0 license](LICENSE-CC-BY-4.0.md).
