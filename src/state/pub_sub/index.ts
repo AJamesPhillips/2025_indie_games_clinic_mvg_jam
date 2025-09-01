@@ -26,11 +26,8 @@ export function factory_pub_sub()
         },
         sub: <K extends PublishableEventTypes>(event: K, callback: (data: PublishableEvents[K]) => void, subscriber_id: string = "unknown") =>
         {
-            if (!ALL_SUBSCRIBERS[event])
-            {
-                ALL_SUBSCRIBERS[event] = []
-            }
-            ALL_SUBSCRIBERS[event].push({ callback, subscriber_id })
+            ALL_SUBSCRIBERS[event] = ALL_SUBSCRIBERS[event] || []
+            ALL_SUBSCRIBERS[event]!.push({ callback, subscriber_id })
 
             const unsubscribe = () =>
             {

@@ -74,8 +74,6 @@ export const Game = () =>
         }
         camera.lookAt(...camera_look_at.toArray())
 
-        const camera_rotation_axis = new THREE.Vector3(0, 0, 1) // Z axis
-
 
         // Add axes helper
         const axes_helper = new THREE.AxesHelper(5)

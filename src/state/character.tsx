@@ -5,7 +5,7 @@ import { clamp } from "../utils/clamp"
 import { exponential } from "../utils/exponential"
 import { LowPass } from "../utils/LowPass"
 import { piece_wise_decay } from "../utils/piece_wise_decay"
-import { ICharacterState, WORK_TYPE } from "./interface"
+import { WORK_TYPE } from "./interface"
 import pub_sub from "./pub_sub"
 
 
@@ -25,7 +25,7 @@ class _CharacterState
     private _character_moved: number
     private _exhausted: boolean | "recovering"
 
-    private _history: ICharacterState[] = []
+    // private _history: ICharacterState[] = []
     private _pub_sub: typeof pub_sub
     private _unsub: () => void
 

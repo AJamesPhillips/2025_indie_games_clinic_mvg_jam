@@ -77,8 +77,21 @@ export const LandingPageOverlay = () =>
                     gut wrenchingly depressing interactive narrative.
                 </p>
 
-                <h2>Disclaimer 2</h2>
-                <p>This is no where near finished in 2 days.</p>
+                {/* <h2>Small print ;-)</h2>
+
+                <p>Post a message, get some extra love in the game :-)</p>
+                <button
+                    onClick={() => {
+                        const message = "This is a message of love for all beings and indie game devs in particular! 💙 Playing 'Start to Live' by @thegoslins, made for #"
+                        const blueskyUrl = `https://bsky.app/intent/compose?text=${encodeURIComponent(message)}`
+                        window.open(blueskyUrl, '_blank')
+
+                        // Give them the health bonus immediately (honor system)
+                        // pub_sub.pub("extra_health", { reason: "bluesky_love" })
+                    }}
+                >
+                    💙 Share some love & get extra health
+                </button> */}
             </div>
         </div>
     )

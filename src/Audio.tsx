@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "preact/hooks"
 
+import CONSTANTS from "./constants"
 import pub_sub from "./state/pub_sub"
 
 
@@ -98,13 +99,13 @@ export const Audio = () =>
             <source src="/The Goslins - Just Sit There.mp3" type="audio/mpeg"/>
         </audio>
 
-        <div style={{ position: "absolute", top: 10, right: 10, color: "white", zIndex: 1 }}>
+        {CONSTANTS.DEVELOPING && <div style={{ position: "absolute", top: 10, right: 10, color: "white", zIndex: 1 }}>
             <button onClick={() => pub_sub.pub("audio", { play: true, play_from: 5 })}>Play Audio</button>
             <button onClick={() => pub_sub.pub("audio", { play: false })}>Pause</button>
             <button onClick={() => pub_sub.pub("audio", { playback_rate: 0.7 })}>Slower</button>
             <button onClick={() => pub_sub.pub("audio", { playback_rate: 1.3 })}>Faster</button>
             <button onClick={() => pub_sub.pub("audio", { play: true, play_from: 50, play_to: 58.3, fade_in_duration: 0.5, fade_out_duration: 0.5 })}>Play "How Long?"</button>
-        </div>
+        </div>}
     </>
 }
 
